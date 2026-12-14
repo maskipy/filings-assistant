@@ -6,7 +6,7 @@ from filings_assistant.main import app
 
 
 def test_health_ok():
-    with TestClient(app) as client:  
+    with TestClient(app) as client:
         r = client.get("/health")
     assert r.status_code == 200
     assert r.json()["status"] == "ok"
@@ -15,5 +15,7 @@ def test_health_ok():
 
 def test_questions_loaded_with_fixed_split():
     with psycopg.connect(settings.database_url) as conn:
-        counts = dict(conn.execute("SELECT split, count(*) FROM questions GROUP BY split").fetchall())
+        counts = dict(
+            conn.execute("SELECT split, count(*) FROM questions GROUP BY split").fetchall()
+        )
     assert counts == {"dev": 50, "test": 100}

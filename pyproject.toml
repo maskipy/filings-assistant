@@ -12,6 +12,7 @@ dependencies = [
     "psycopg[binary,pool]>=3.3.9",
     "pydantic-settings>=2.16.4",
     "pypdfium2>=5.15.2",
+    "voyageai>=0.6.1",
 ]
 
 [project.scripts]

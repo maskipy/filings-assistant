@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS chunks (
+    id         bigserial PRIMARY KEY,
+    doc_name   text NOT NULL,
+    page_num   int  NOT NULL,
+    chunk_idx  int  NOT NULL,            -- position of the chunk within its page
+    text       text NOT NULL,
+    embedding  vector(1024),             
+    UNIQUE (doc_name, page_num, chunk_idx),
+    FOREIGN KEY (doc_name, page_num) REFERENCES pages (doc_name, page_num)
+);
