@@ -1,7 +1,10 @@
 """Split page text into overlapping chunks that never cross a page boundary."""
 
+CHUNK_SIZE = 2000
+OVERLAP = 200
 
-def chunk_text(text: str, size: int = 2000, overlap: int = 200) -> list[str]:
+
+def chunk_text(text: str, size: int = CHUNK_SIZE, overlap: int = OVERLAP) -> list[str]:
     text = text.strip()
     if not text:
         return []
