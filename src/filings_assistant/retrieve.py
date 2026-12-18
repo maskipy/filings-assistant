@@ -16,6 +16,7 @@ LIMIT %(n)s
 
 Hit = tuple[str, int, float, str]  # (doc_name, page_num, similarity, text)
 
+
 def search_chunks(
     conn: psycopg.Connection, question: str, n: int = 20, doc_name: str | None = None
 ) -> list[Hit]:

@@ -1,0 +1,1716 @@
+{
+  "kind": "retrieval",
+  "date": "2026-12-16T15:45:11+00:00",
+  "config": {
+    "split": "dev",
+    "setting": "within_doc",
+    "only_doc": null,
+    "k": 5,
+    "n_chunks": 20,
+    "embed_model": "voyage-4",
+    "dim": 1024,
+    "chunk_size": 2000,
+    "overlap": 200
+  },
+  "summary": {
+    "questions": 50,
+    "recall@5": 0.82,
+    "mrr@5": 0.67
+  },
+  "results": [
+    {
+      "id": "financebench_id_00005",
+      "gold": [
+        [
+          "CORNING_2022_10K",
+          59
+        ]
+      ],
+      "ranked": [
+        [
+          "CORNING_2022_10K",
+          59
+        ],
+        [
+          "CORNING_2022_10K",
+          54
+        ],
+        [
+          "CORNING_2022_10K",
+          33
+        ],
+        [
+          "CORNING_2022_10K",
+          60
+        ],
+        [
+          "CORNING_2022_10K",
+          82
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_00206",
+      "gold": [
+        [
+          "JPMORGAN_2022_10K",
+          2
+        ]
+      ],
+      "ranked": [
+        [
+          "JPMORGAN_2022_10K",
+          176
+        ],
+        [
+          "JPMORGAN_2022_10K",
+          87
+        ],
+        [
+          "JPMORGAN_2022_10K",
+          257
+        ],
+        [
+          "JPMORGAN_2022_10K",
+          302
+        ],
+        [
+          "JPMORGAN_2022_10K",
+          17
+        ]
+      ],
+      "recall": 0.0,
+      "rr": 0.0
+    },
+    {
+      "id": "financebench_id_00464",
+      "gold": [
+        [
+          "BOEING_2022_10K",
+          7
+        ]
+      ],
+      "ranked": [
+        [
+          "BOEING_2022_10K",
+          7
+        ],
+        [
+          "BOEING_2022_10K",
+          9
+        ],
+        [
+          "BOEING_2022_10K",
+          21
+        ],
+        [
+          "BOEING_2022_10K",
+          35
+        ],
+        [
+          "BOEING_2022_10K",
+          62
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_00494",
+      "gold": [
+        [
+          "BOEING_2022_10K",
+          8
+        ]
+      ],
+      "ranked": [
+        [
+          "BOEING_2022_10K",
+          8
+        ],
+        [
+          "BOEING_2022_10K",
+          34
+        ],
+        [
+          "BOEING_2022_10K",
+          33
+        ],
+        [
+          "BOEING_2022_10K",
+          32
+        ],
+        [
+          "BOEING_2022_10K",
+          31
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_00605",
+      "gold": [
+        [
+          "ULTABEAUTY_2023Q4_EARNINGS",
+          2
+        ]
+      ],
+      "ranked": [
+        [
+          "ULTABEAUTY_2023Q4_EARNINGS",
+          7
+        ],
+        [
+          "ULTABEAUTY_2023Q4_EARNINGS",
+          2
+        ],
+        [
+          "ULTABEAUTY_2023Q4_EARNINGS",
+          8
+        ],
+        [
+          "ULTABEAUTY_2023Q4_EARNINGS",
+          3
+        ],
+        [
+          "ULTABEAUTY_2023Q4_EARNINGS",
+          0
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_00651",
+      "gold": [
+        [
+          "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          0
+        ]
+      ],
+      "ranked": [
+        [
+          "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          0
+        ],
+        [
+          "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          4
+        ],
+        [
+          "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          13
+        ],
+        [
+          "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          3
+        ],
+        [
+          "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          12
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_00705",
+      "gold": [
+        [
+          "PEPSICO_2023_8K_dated-2023-05-30",
+          1
+        ]
+      ],
+      "ranked": [
+        [
+          "PEPSICO_2023_8K_dated-2023-05-30",
+          1
+        ],
+        [
+          "PEPSICO_2023_8K_dated-2023-05-30",
+          80
+        ],
+        [
+          "PEPSICO_2023_8K_dated-2023-05-30",
+          2
+        ],
+        [
+          "PEPSICO_2023_8K_dated-2023-05-30",
+          84
+        ],
+        [
+          "PEPSICO_2023_8K_dated-2023-05-30",
+          4
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_00711",
+      "gold": [
+        [
+          "JOHNSON_JOHNSON_2022_10K",
+          45
+        ],
+        [
+          "JOHNSON_JOHNSON_2022_10K",
+          46
+        ]
+      ],
+      "ranked": [
+        [
+          "JOHNSON_JOHNSON_2022_10K",
+          45
+        ],
+        [
+          "JOHNSON_JOHNSON_2022_10K",
+          86
+        ],
+        [
+          "JOHNSON_JOHNSON_2022_10K",
+          44
+        ],
+        [
+          "JOHNSON_JOHNSON_2022_10K",
+          35
+        ],
+        [
+          "JOHNSON_JOHNSON_2022_10K",
+          46
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_00720",
+      "gold": [
+        [
+          "AMERICANEXPRESS_2022_10K",
+          95
+        ]
+      ],
+      "ranked": [
+        [
+          "AMERICANEXPRESS_2022_10K",
+          62
+        ],
+        [
+          "AMERICANEXPRESS_2022_10K",
+          44
+        ],
+        [
+          "AMERICANEXPRESS_2022_10K",
+          49
+        ],
+        [
+          "AMERICANEXPRESS_2022_10K",
+          48
+        ],
+        [
+          "AMERICANEXPRESS_2022_10K",
+          28
+        ]
+      ],
+      "recall": 0.0,
+      "rr": 0.0
+    },
+    {
+      "id": "financebench_id_00724",
+      "gold": [
+        [
+          "Pfizer_2023Q2_10Q",
+          37
+        ]
+      ],
+      "ranked": [
+        [
+          "Pfizer_2023Q2_10Q",
+          37
+        ],
+        [
+          "Pfizer_2023Q2_10Q",
+          45
+        ],
+        [
+          "Pfizer_2023Q2_10Q",
+          44
+        ],
+        [
+          "Pfizer_2023Q2_10Q",
+          46
+        ],
+        [
+          "Pfizer_2023Q2_10Q",
+          48
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_00822",
+      "gold": [
+        [
+          "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          1
+        ]
+      ],
+      "ranked": [
+        [
+          "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          1
+        ],
+        [
+          "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          2
+        ],
+        [
+          "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          0
+        ],
+        [
+          "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          3
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_00917",
+      "gold": [
+        [
+          "AMD_2022_10K",
+          42
+        ]
+      ],
+      "ranked": [
+        [
+          "AMD_2022_10K",
+          42
+        ],
+        [
+          "AMD_2022_10K",
+          47
+        ],
+        [
+          "AMD_2022_10K",
+          48
+        ],
+        [
+          "AMD_2022_10K",
+          43
+        ],
+        [
+          "AMD_2022_10K",
+          53
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_01079",
+      "gold": [
+        [
+          "AMCOR_2023_10K",
+          63
+        ]
+      ],
+      "ranked": [
+        [
+          "AMCOR_2023_10K",
+          108
+        ],
+        [
+          "AMCOR_2023_10K",
+          63
+        ],
+        [
+          "AMCOR_2023_10K",
+          52
+        ],
+        [
+          "AMCOR_2023_10K",
+          112
+        ],
+        [
+          "AMCOR_2023_10K",
+          100
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_01091",
+      "gold": [
+        [
+          "BOEING_2022_10K",
+          112
+        ]
+      ],
+      "ranked": [
+        [
+          "BOEING_2022_10K",
+          112
+        ],
+        [
+          "BOEING_2022_10K",
+          1
+        ],
+        [
+          "BOEING_2022_10K",
+          11
+        ],
+        [
+          "BOEING_2022_10K",
+          15
+        ],
+        [
+          "BOEING_2022_10K",
+          8
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_01148",
+      "gold": [
+        [
+          "AMCOR_2023_10K",
+          4
+        ]
+      ],
+      "ranked": [
+        [
+          "AMCOR_2023_10K",
+          54
+        ],
+        [
+          "AMCOR_2023_10K",
+          4
+        ],
+        [
+          "AMCOR_2023_10K",
+          5
+        ],
+        [
+          "AMCOR_2023_10K",
+          29
+        ],
+        [
+          "AMCOR_2023_10K",
+          2
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_01163",
+      "gold": [
+        [
+          "NIKE_2023_10K",
+          61
+        ]
+      ],
+      "ranked": [
+        [
+          "NIKE_2023_10K",
+          47
+        ],
+        [
+          "NIKE_2023_10K",
+          61
+        ],
+        [
+          "NIKE_2023_10K",
+          48
+        ],
+        [
+          "NIKE_2023_10K",
+          81
+        ],
+        [
+          "NIKE_2023_10K",
+          31
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_01198",
+      "gold": [
+        [
+          "AMD_2022_10K",
+          42
+        ]
+      ],
+      "ranked": [
+        [
+          "AMD_2022_10K",
+          42
+        ],
+        [
+          "AMD_2022_10K",
+          47
+        ],
+        [
+          "AMD_2022_10K",
+          43
+        ],
+        [
+          "AMD_2022_10K",
+          19
+        ],
+        [
+          "AMD_2022_10K",
+          48
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_01226",
+      "gold": [
+        [
+          "3M_2022_10K",
+          26
+        ]
+      ],
+      "ranked": [
+        [
+          "3M_2022_10K",
+          20
+        ],
+        [
+          "3M_2022_10K",
+          19
+        ],
+        [
+          "3M_2022_10K",
+          32
+        ],
+        [
+          "3M_2022_10K",
+          26
+        ],
+        [
+          "3M_2022_10K",
+          23
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.25
+    },
+    {
+      "id": "financebench_id_01244",
+      "gold": [
+        [
+          "CVSHEALTH_2022_10K",
+          67
+        ]
+      ],
+      "ranked": [
+        [
+          "CVSHEALTH_2022_10K",
+          67
+        ],
+        [
+          "CVSHEALTH_2022_10K",
+          91
+        ],
+        [
+          "CVSHEALTH_2022_10K",
+          167
+        ],
+        [
+          "CVSHEALTH_2022_10K",
+          112
+        ],
+        [
+          "CVSHEALTH_2022_10K",
+          192
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_01319",
+      "gold": [
+        [
+          "AES_2022_10K",
+          131
+        ]
+      ],
+      "ranked": [
+        [
+          "AES_2022_10K",
+          180
+        ],
+        [
+          "AES_2022_10K",
+          131
+        ],
+        [
+          "AES_2022_10K",
+          201
+        ],
+        [
+          "AES_2022_10K",
+          96
+        ],
+        [
+          "AES_2022_10K",
+          215
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_01351",
+      "gold": [
+        [
+          "AMERICANEXPRESS_2022_10K",
+          43
+        ]
+      ],
+      "ranked": [
+        [
+          "AMERICANEXPRESS_2022_10K",
+          48
+        ],
+        [
+          "AMERICANEXPRESS_2022_10K",
+          145
+        ],
+        [
+          "AMERICANEXPRESS_2022_10K",
+          43
+        ],
+        [
+          "AMERICANEXPRESS_2022_10K",
+          147
+        ],
+        [
+          "AMERICANEXPRESS_2022_10K",
+          146
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.3333333333333333
+    },
+    {
+      "id": "financebench_id_01488",
+      "gold": [
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          3
+        ]
+      ],
+      "ranked": [
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          3
+        ],
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          19
+        ],
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          18
+        ],
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          22
+        ],
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          1
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_01491",
+      "gold": [
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          3
+        ]
+      ],
+      "ranked": [
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          5
+        ],
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          3
+        ],
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          1
+        ],
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          7
+        ],
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          19
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_01865",
+      "gold": [
+        [
+          "3M_2022_10K",
+          24
+        ]
+      ],
+      "ranked": [
+        [
+          "3M_2022_10K",
+          31
+        ],
+        [
+          "3M_2022_10K",
+          120
+        ],
+        [
+          "3M_2022_10K",
+          28
+        ],
+        [
+          "3M_2022_10K",
+          27
+        ],
+        [
+          "3M_2022_10K",
+          18
+        ]
+      ],
+      "recall": 0.0,
+      "rr": 0.0
+    },
+    {
+      "id": "financebench_id_01902",
+      "gold": [
+        [
+          "BESTBUY_2024Q2_10Q",
+          17
+        ]
+      ],
+      "ranked": [
+        [
+          "BESTBUY_2024Q2_10Q",
+          18
+        ],
+        [
+          "BESTBUY_2024Q2_10Q",
+          17
+        ],
+        [
+          "BESTBUY_2024Q2_10Q",
+          16
+        ],
+        [
+          "BESTBUY_2024Q2_10Q",
+          12
+        ],
+        [
+          "BESTBUY_2024Q2_10Q",
+          15
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_01912",
+      "gold": [
+        [
+          "MGMRESORTS_2022Q4_EARNINGS",
+          2
+        ],
+        [
+          "MGMRESORTS_2022Q4_EARNINGS",
+          3
+        ]
+      ],
+      "ranked": [
+        [
+          "MGMRESORTS_2022Q4_EARNINGS",
+          3
+        ],
+        [
+          "MGMRESORTS_2022Q4_EARNINGS",
+          12
+        ],
+        [
+          "MGMRESORTS_2022Q4_EARNINGS",
+          10
+        ],
+        [
+          "MGMRESORTS_2022Q4_EARNINGS",
+          4
+        ],
+        [
+          "MGMRESORTS_2022Q4_EARNINGS",
+          5
+        ]
+      ],
+      "recall": 0.5,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_01935",
+      "gold": [
+        [
+          "AMCOR_2022_8K_dated-2022-07-01",
+          1
+        ]
+      ],
+      "ranked": [
+        [
+          "AMCOR_2022_8K_dated-2022-07-01",
+          0
+        ],
+        [
+          "AMCOR_2022_8K_dated-2022-07-01",
+          2
+        ],
+        [
+          "AMCOR_2022_8K_dated-2022-07-01",
+          1
+        ],
+        [
+          "AMCOR_2022_8K_dated-2022-07-01",
+          6
+        ],
+        [
+          "AMCOR_2022_8K_dated-2022-07-01",
+          3
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.3333333333333333
+    },
+    {
+      "id": "financebench_id_01936",
+      "gold": [
+        [
+          "AMCOR_2023Q2_10Q",
+          14
+        ]
+      ],
+      "ranked": [
+        [
+          "AMCOR_2023Q2_10Q",
+          14
+        ],
+        [
+          "AMCOR_2023Q2_10Q",
+          11
+        ],
+        [
+          "AMCOR_2023Q2_10Q",
+          9
+        ],
+        [
+          "AMCOR_2023Q2_10Q",
+          27
+        ],
+        [
+          "AMCOR_2023Q2_10Q",
+          41
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_02024",
+      "gold": [
+        [
+          "VERIZON_2021_10K",
+          62
+        ],
+        [
+          "VERIZON_2021_10K",
+          93
+        ]
+      ],
+      "ranked": [
+        [
+          "VERIZON_2021_10K",
+          16
+        ],
+        [
+          "VERIZON_2021_10K",
+          40
+        ],
+        [
+          "VERIZON_2021_10K",
+          93
+        ],
+        [
+          "VERIZON_2021_10K",
+          39
+        ],
+        [
+          "VERIZON_2021_10K",
+          88
+        ]
+      ],
+      "recall": 0.5,
+      "rr": 0.3333333333333333
+    },
+    {
+      "id": "financebench_id_02416",
+      "gold": [
+        [
+          "PFIZER_2021_10K",
+          69
+        ],
+        [
+          "PFIZER_2021_10K",
+          70
+        ]
+      ],
+      "ranked": [
+        [
+          "PFIZER_2021_10K",
+          132
+        ],
+        [
+          "PFIZER_2021_10K",
+          62
+        ],
+        [
+          "PFIZER_2021_10K",
+          106
+        ],
+        [
+          "PFIZER_2021_10K",
+          104
+        ],
+        [
+          "PFIZER_2021_10K",
+          136
+        ]
+      ],
+      "recall": 0.0,
+      "rr": 0.0
+    },
+    {
+      "id": "financebench_id_02981",
+      "gold": [
+        [
+          "CORNING_2021_10K",
+          64
+        ]
+      ],
+      "ranked": [
+        [
+          "CORNING_2021_10K",
+          64
+        ],
+        [
+          "CORNING_2021_10K",
+          25
+        ],
+        [
+          "CORNING_2021_10K",
+          65
+        ],
+        [
+          "CORNING_2021_10K",
+          32
+        ],
+        [
+          "CORNING_2021_10K",
+          31
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_03031",
+      "gold": [
+        [
+          "LOCKHEEDMARTIN_2021_10K",
+          67
+        ]
+      ],
+      "ranked": [
+        [
+          "LOCKHEEDMARTIN_2021_10K",
+          67
+        ],
+        [
+          "LOCKHEEDMARTIN_2021_10K",
+          85
+        ],
+        [
+          "LOCKHEEDMARTIN_2021_10K",
+          68
+        ],
+        [
+          "LOCKHEEDMARTIN_2021_10K",
+          1
+        ],
+        [
+          "LOCKHEEDMARTIN_2021_10K",
+          70
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_03531",
+      "gold": [
+        [
+          "NIKE_2019_10K",
+          53
+        ]
+      ],
+      "ranked": [
+        [
+          "NIKE_2019_10K",
+          53
+        ],
+        [
+          "NIKE_2019_10K",
+          67
+        ],
+        [
+          "NIKE_2019_10K",
+          55
+        ],
+        [
+          "NIKE_2019_10K",
+          84
+        ],
+        [
+          "NIKE_2019_10K",
+          81
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_03620",
+      "gold": [
+        [
+          "PEPSICO_2022_10K",
+          61
+        ],
+        [
+          "PEPSICO_2022_10K",
+          63
+        ]
+      ],
+      "ranked": [
+        [
+          "PEPSICO_2022_10K",
+          63
+        ],
+        [
+          "PEPSICO_2022_10K",
+          47
+        ],
+        [
+          "PEPSICO_2022_10K",
+          48
+        ],
+        [
+          "PEPSICO_2022_10K",
+          106
+        ],
+        [
+          "PEPSICO_2022_10K",
+          61
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_04080",
+      "gold": [
+        [
+          "NIKE_2021_10K",
+          58
+        ],
+        [
+          "NIKE_2021_10K",
+          60
+        ]
+      ],
+      "ranked": [
+        [
+          "NIKE_2021_10K",
+          29
+        ],
+        [
+          "NIKE_2021_10K",
+          60
+        ],
+        [
+          "NIKE_2021_10K",
+          88
+        ],
+        [
+          "NIKE_2021_10K",
+          58
+        ],
+        [
+          "NIKE_2021_10K",
+          91
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_04171",
+      "gold": [
+        [
+          "MGMRESORTS_2018_10K",
+          56
+        ]
+      ],
+      "ranked": [
+        [
+          "MGMRESORTS_2018_10K",
+          56
+        ],
+        [
+          "MGMRESORTS_2018_10K",
+          84
+        ],
+        [
+          "MGMRESORTS_2018_10K",
+          173
+        ],
+        [
+          "MGMRESORTS_2018_10K",
+          91
+        ],
+        [
+          "MGMRESORTS_2018_10K",
+          94
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_04209",
+      "gold": [
+        [
+          "COSTCO_2021_10K",
+          37
+        ]
+      ],
+      "ranked": [
+        [
+          "COSTCO_2021_10K",
+          37
+        ],
+        [
+          "COSTCO_2021_10K",
+          40
+        ],
+        [
+          "COSTCO_2021_10K",
+          1
+        ],
+        [
+          "COSTCO_2021_10K",
+          36
+        ],
+        [
+          "COSTCO_2021_10K",
+          18
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_04417",
+      "gold": [
+        [
+          "BESTBUY_2019_10K",
+          51
+        ]
+      ],
+      "ranked": [
+        [
+          "BESTBUY_2019_10K",
+          51
+        ],
+        [
+          "BESTBUY_2019_10K",
+          44
+        ],
+        [
+          "BESTBUY_2019_10K",
+          59
+        ],
+        [
+          "BESTBUY_2019_10K",
+          2
+        ],
+        [
+          "BESTBUY_2019_10K",
+          25
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_04672",
+      "gold": [
+        [
+          "3M_2018_10K",
+          57
+        ]
+      ],
+      "ranked": [
+        [
+          "3M_2018_10K",
+          40
+        ],
+        [
+          "3M_2018_10K",
+          57
+        ],
+        [
+          "3M_2018_10K",
+          126
+        ],
+        [
+          "3M_2018_10K",
+          1
+        ],
+        [
+          "3M_2018_10K",
+          43
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_04700",
+      "gold": [
+        [
+          "MICROSOFT_2016_10K",
+          51
+        ]
+      ],
+      "ranked": [
+        [
+          "MICROSOFT_2016_10K",
+          33
+        ],
+        [
+          "MICROSOFT_2016_10K",
+          31
+        ],
+        [
+          "MICROSOFT_2016_10K",
+          94
+        ],
+        [
+          "MICROSOFT_2016_10K",
+          32
+        ],
+        [
+          "MICROSOFT_2016_10K",
+          28
+        ]
+      ],
+      "recall": 0.0,
+      "rr": 0.0
+    },
+    {
+      "id": "financebench_id_04784",
+      "gold": [
+        [
+          "WALMART_2019_10K",
+          47
+        ]
+      ],
+      "ranked": [
+        [
+          "WALMART_2019_10K",
+          34
+        ],
+        [
+          "WALMART_2019_10K",
+          35
+        ],
+        [
+          "WALMART_2019_10K",
+          28
+        ],
+        [
+          "WALMART_2019_10K",
+          33
+        ],
+        [
+          "WALMART_2019_10K",
+          31
+        ]
+      ],
+      "recall": 0.0,
+      "rr": 0.0
+    },
+    {
+      "id": "financebench_id_04854",
+      "gold": [
+        [
+          "GENERALMILLS_2020_10K",
+          51
+        ]
+      ],
+      "ranked": [
+        [
+          "GENERALMILLS_2020_10K",
+          51
+        ],
+        [
+          "GENERALMILLS_2020_10K",
+          36
+        ],
+        [
+          "GENERALMILLS_2020_10K",
+          16
+        ],
+        [
+          "GENERALMILLS_2020_10K",
+          17
+        ],
+        [
+          "GENERALMILLS_2020_10K",
+          92
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_04980",
+      "gold": [
+        [
+          "PEPSICO_2021_10K",
+          62
+        ]
+      ],
+      "ranked": [
+        [
+          "PEPSICO_2021_10K",
+          62
+        ],
+        [
+          "PEPSICO_2021_10K",
+          52
+        ],
+        [
+          "PEPSICO_2021_10K",
+          51
+        ],
+        [
+          "PEPSICO_2021_10K",
+          63
+        ],
+        [
+          "PEPSICO_2021_10K",
+          65
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_05718",
+      "gold": [
+        [
+          "AMERICANWATERWORKS_2020_10K",
+          85
+        ]
+      ],
+      "ranked": [
+        [
+          "AMERICANWATERWORKS_2020_10K",
+          105
+        ],
+        [
+          "AMERICANWATERWORKS_2020_10K",
+          86
+        ],
+        [
+          "AMERICANWATERWORKS_2020_10K",
+          67
+        ],
+        [
+          "AMERICANWATERWORKS_2020_10K",
+          85
+        ],
+        [
+          "AMERICANWATERWORKS_2020_10K",
+          64
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.25
+    },
+    {
+      "id": "financebench_id_05915",
+      "gold": [
+        [
+          "CVSHEALTH_2018_10K",
+          301
+        ],
+        [
+          "CVSHEALTH_2018_10K",
+          303
+        ]
+      ],
+      "ranked": [
+        [
+          "CVSHEALTH_2018_10K",
+          375
+        ],
+        [
+          "CVSHEALTH_2018_10K",
+          370
+        ],
+        [
+          "CVSHEALTH_2018_10K",
+          266
+        ],
+        [
+          "CVSHEALTH_2018_10K",
+          303
+        ],
+        [
+          "CVSHEALTH_2018_10K",
+          331
+        ]
+      ],
+      "recall": 0.5,
+      "rr": 0.25
+    },
+    {
+      "id": "financebench_id_06272",
+      "gold": [
+        [
+          "COCACOLA_2022_10K",
+          62
+        ],
+        [
+          "COCACOLA_2022_10K",
+          65
+        ]
+      ],
+      "ranked": [
+        [
+          "COCACOLA_2022_10K",
+          66
+        ],
+        [
+          "COCACOLA_2022_10K",
+          65
+        ],
+        [
+          "COCACOLA_2022_10K",
+          68
+        ],
+        [
+          "COCACOLA_2022_10K",
+          56
+        ],
+        [
+          "COCACOLA_2022_10K",
+          107
+        ]
+      ],
+      "recall": 0.5,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_06655",
+      "gold": [
+        [
+          "AMAZON_2017_10K",
+          37
+        ],
+        [
+          "AMAZON_2017_10K",
+          39
+        ]
+      ],
+      "ranked": [
+        [
+          "AMAZON_2017_10K",
+          39
+        ],
+        [
+          "AMAZON_2017_10K",
+          36
+        ],
+        [
+          "AMAZON_2017_10K",
+          45
+        ],
+        [
+          "AMAZON_2017_10K",
+          1
+        ],
+        [
+          "AMAZON_2017_10K",
+          58
+        ]
+      ],
+      "recall": 0.5,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_07966",
+      "gold": [
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          69
+        ],
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          72
+        ]
+      ],
+      "ranked": [
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          72
+        ],
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          51
+        ],
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          85
+        ],
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          69
+        ],
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          89
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "financebench_id_10130",
+      "gold": [
+        [
+          "CORNING_2020_10K",
+          69
+        ],
+        [
+          "CORNING_2020_10K",
+          71
+        ]
+      ],
+      "ranked": [
+        [
+          "CORNING_2020_10K",
+          42
+        ],
+        [
+          "CORNING_2020_10K",
+          71
+        ],
+        [
+          "CORNING_2020_10K",
+          65
+        ],
+        [
+          "CORNING_2020_10K",
+          90
+        ],
+        [
+          "CORNING_2020_10K",
+          83
+        ]
+      ],
+      "recall": 0.5,
+      "rr": 0.5
+    },
+    {
+      "id": "financebench_id_10136",
+      "gold": [
+        [
+          "GENERALMILLS_2022_10K",
+          44
+        ],
+        [
+          "GENERALMILLS_2022_10K",
+          48
+        ]
+      ],
+      "ranked": [
+        [
+          "GENERALMILLS_2022_10K",
+          47
+        ],
+        [
+          "GENERALMILLS_2022_10K",
+          87
+        ],
+        [
+          "GENERALMILLS_2022_10K",
+          68
+        ],
+        [
+          "GENERALMILLS_2022_10K",
+          44
+        ],
+        [
+          "GENERALMILLS_2022_10K",
+          48
+        ]
+      ],
+      "recall": 1.0,
+      "rr": 0.25
+    }
+  ]
+}

@@ -12,16 +12,24 @@ SYSTEM = """You answer questions about company filings using ONLY the numbered p
 Rules:
 - Use only facts from the passages. Never use outside knowledge.
 - Follow every instruction in the question: which statement to use, units, rounding.
-- Show the key figures you used, then give the final answer.
+- In "answer", show the key figures you used, then give the final answer.
+- In "final", give only the final answer, short, with units (e.g. "$1,577 million", "Yes").
 - Put in "sources" the numbers of the passages you used.
 - If the passages do not contain what is needed, set "found" to false,
-  "answer" to "not found" and "sources" to []."""
+  "answer" and "final" to "not found" and "sources" to []."""
+
+NO_CONTEXT_SYSTEM = """You answer questions about company filings from your own knowledge.
+Follow every instruction in the question: units, rounding.
+In "final", give only the final answer, short, with units.
+If you do not know, set "found" to false and "answer" and "final" to "not found".
+Set "sources" to []."""
 
 
 class LLMAnswer(BaseModel):
-    model_config = ConfigDict(extra="forbid")  # strict schema: no extra fields allowed
+    model_config = ConfigDict(extra="forbid")
 
     answer: str
+    final: str
     sources: list[int]
     found: bool
 
@@ -43,4 +51,11 @@ def answer_question(question: str, hits: list[Hit]) -> dict:
     for n in out.sources:
         if 1 <= n <= len(hits) and (hits[n - 1][0], hits[n - 1][1]) not in cited:
             cited.append((hits[n - 1][0], hits[n - 1][1]))
-    return {"answer": out.answer, "found": out.found, "cited_pages": cited}
+    return {"answer": out.answer, "found": out.found, "final": out.final, "cited_pages": cited}
+
+
+def answer_without_context(question: str) -> dict:
+    """Memorization baseline: same question, no documents."""
+    raw = complete_json(NO_CONTEXT_SYSTEM, f"Question: {question}", LLMAnswer.model_json_schema())
+    out = LLMAnswer.model_validate_json(raw)
+    return {"answer": out.answer, "final": out.final, "found": out.found, "cited_pages": []}

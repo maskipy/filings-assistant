@@ -1,0 +1,115 @@
+"""Answer FinanceBench questions, grade them with an LLM judge, and save the run to runs/.
+
+Resumable: each finished question is saved to runs/scratch/, and a re-run skips it.
+"""
+
+import argparse
+import json
+from collections import Counter
+from datetime import UTC, datetime
+from pathlib import Path
+
+from filings_assistant import chunking, embed, generate
+from filings_assistant.answer import CONTEXT_CHUNKS, answer_question, answer_without_context
+from filings_assistant.db import connect
+from filings_assistant.grading import grade
+from filings_assistant.retrieve import search_chunks, top_pages
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--split", choices=["dev", "test"], default="dev")
+parser.add_argument("--mode", choices=["rag", "no_retrieval"], default="rag")
+parser.add_argument("--setting", choices=["all", "within_doc"], default="all")
+args = parser.parse_args()
+
+QUESTIONS = (
+    "SELECT id, doc_name, question, answer, evidence FROM questions WHERE split = %s ORDER BY id"
+)
+REFUSED = {"verdict": "refused", "reason": "answer model returned not found"}
+
+progress = Path("runs/scratch") / f"answers_{args.split}_{args.mode}_{args.setting}.jsonl"
+progress.parent.mkdir(parents=True, exist_ok=True)
+done = {}
+if progress.exists():
+    for line in progress.read_text().splitlines():
+        row = json.loads(line)
+        done[row["id"]] = row
+
+with connect() as conn:
+    questions = conn.execute(QUESTIONS, (args.split,)).fetchall()
+    results = []
+    for i, (qid, doc, question, reference, evidence) in enumerate(questions, start=1):
+        if qid in done:
+            r = done[qid]
+            if not r["found"]:  # same rule for rows graded before it existed
+                r |= REFUSED
+            results.append(r)
+            continue
+        gold = {(e["doc_name"], e["evidence_page_num"]) for e in evidence}
+        row = {"id": qid}
+        try:
+            if args.mode == "rag":
+                scope = doc if args.setting == "within_doc" else None
+                hits = search_chunks(conn, question, n=20, doc_name=scope)
+                out = answer_question(question, hits)
+                seen = top_pages(hits[:CONTEXT_CHUNKS], k=CONTEXT_CHUNKS)
+                row["gold_seen"] = bool(gold & set(seen))
+                row["cited_pages"] = out["cited_pages"]
+            else:
+                out = answer_without_context(question)
+            if out["found"]:
+                verdict = grade(question, reference, out["final"], out["answer"])
+            else:  # rule, not judge: "not found" is a refusal by definition
+                verdict = REFUSED
+            row |= {"final": out["final"], "found": out["found"], **verdict}
+            with progress.open("a") as f:  # saved right away: a crash later loses nothing
+                f.write(json.dumps(row) + "\n")
+        except Exception as exc:  # one failure must not kill the run
+            row |= {"verdict": "error", "reason": f"{type(exc).__name__}: {str(exc)[:200]}"}
+        results.append(row)
+        print(
+            f"[{i}/{len(questions)}] {qid} {row['verdict']:9}  "
+            f"final={row.get('final', '')!r}  gold={reference[:60]!r}"
+        )
+
+n = len(results)
+counts = Counter(r["verdict"] for r in results)
+summary = {
+    "questions": n,
+    "accuracy": round(counts["correct"] / n, 3),
+    "incorrect": round(counts["incorrect"] / n, 3),
+    "refused": round(counts["refused"] / n, 3),
+    "errors": counts["error"],
+}
+if args.mode == "rag":
+    graded = [r for r in results if r["verdict"] != "error"]
+    summary["gold_seen"] = round(sum(r["gold_seen"] for r in graded) / max(len(graded), 1), 3)
+
+config = {
+    "split": args.split,
+    "mode": args.mode,
+    "setting": args.setting,
+    "answer_model": generate.ANSWER_MODEL,
+    "judge_model": generate.JUDGE_MODEL,
+    "context_chunks": CONTEXT_CHUNKS,
+    "embed_model": embed.MODEL,
+    "chunk_size": chunking.CHUNK_SIZE,
+    "overlap": chunking.OVERLAP,
+}
+print(json.dumps(summary, indent=2))
+if counts["error"]:
+    print(f"{counts['error']} errors: re-run the same command to retry only those.")
+else:
+    now = datetime.now(UTC)
+    run = {
+        "kind": "answers",
+        "date": now.isoformat(timespec="seconds"),
+        "config": config,
+        "summary": summary,
+        "results": results,
+    }
+    out_path = (
+        Path("runs") / f"{now:%Y%m%d-%H%M%S}_answers_{args.split}_{args.mode}_{args.setting}.json"
+    )
+    out_path.write_text(json.dumps(run, indent=2))
+    progress.unlink()  # the run is complete: remove the progress file
+    print(f"saved {out_path}")
