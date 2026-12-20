@@ -5,6 +5,7 @@ Resumable: each finished question is saved to runs/scratch/, and a re-run skips 
 
 import argparse
 import json
+import time
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
@@ -19,6 +20,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--split", choices=["dev", "test"], default="dev")
 parser.add_argument("--mode", choices=["rag", "no_retrieval"], default="rag")
 parser.add_argument("--setting", choices=["all", "within_doc"], default="all")
+parser.add_argument("--pause", type=float, default=0)
 args = parser.parse_args()
 
 QUESTIONS = (
@@ -70,6 +72,7 @@ with connect() as conn:
             f"[{i}/{len(questions)}] {qid} {row['verdict']:9}  "
             f"final={row.get('final', '')!r}  gold={reference[:60]!r}"
         )
+        time.sleep(args.pause)
 
 n = len(results)
 counts = Counter(r["verdict"] for r in results)
@@ -88,6 +91,7 @@ config = {
     "split": args.split,
     "mode": args.mode,
     "setting": args.setting,
+    "answer_provider": generate.ANSWER_PROVIDER,
     "answer_model": generate.ANSWER_MODEL,
     "judge_model": generate.JUDGE_MODEL,
     "context_chunks": CONTEXT_CHUNKS,
