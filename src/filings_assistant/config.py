@@ -1,6 +1,7 @@
+from typing import Literal
+
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from typing import Literal
 
 
 class Settings(BaseSettings):
@@ -11,5 +12,6 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr
     cerebras_api_key: SecretStr | None = None
     answer_provider: Literal["groq", "cerebras"] = "groq"
+
 
 settings = Settings()

@@ -13,7 +13,7 @@ Rules:
 - Use only facts from the passages. Never use outside knowledge.
 - Follow every instruction in the question: which statement to use, units, rounding.
 - In "answer", show the key figures you used, then give the final answer.
-- In "final", give only the final answer, short, with units (e.g. "$1,577 million", "Yes").
+- In "final", give only the final answer, short, with units (e.g. "$3,817 million", "Yes")
 - Put in "sources" the numbers of the passages you used.
 - If the passages do not contain what is needed, set "found" to false,
   "answer" and "final" to "not found" and "sources" to []."""
