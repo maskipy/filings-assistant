@@ -1,0 +1,725 @@
+{
+  "kind": "answers",
+  "date": "2026-12-20T10:12:38+00:00",
+  "config": {
+    "split": "test",
+    "mode": "no_retrieval",
+    "setting": "all",
+    "answer_provider": "cerebras",
+    "answer_model": "gpt-oss-120b",
+    "judge_model": "openai/gpt-oss-20b",
+    "context_chunks": 8,
+    "embed_model": "voyage-4",
+    "chunk_size": 2000,
+    "overlap": 200
+  },
+  "summary": {
+    "questions": 100,
+    "accuracy": 0.09,
+    "incorrect": 0.23,
+    "refused": 0.68,
+    "errors": 0
+  },
+  "results": [
+    {
+      "id": "financebench_id_00070",
+      "final": "Yes, positive working capital",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer incorrectly states that American Water Works had positive working capital, whereas the reference indicates it had negative working capital of \u2013$1,561\u202fM in FY\u202f2022."
+    },
+    {
+      "id": "financebench_id_00080",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00215",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00216",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00222",
+      "final": "2.5",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The quick ratio given (2.5) does not match the reference value of 1.57."
+    },
+    {
+      "id": "financebench_id_00283",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00288",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00299",
+      "final": "Commercial Banking \u2013 $5.5\u202fbillion",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states Commercial Banking had the lowest net revenue, but the reference indicates Corporate had the lowest net revenue of \u2013$473\u202fmillion."
+    },
+    {
+      "id": "financebench_id_00302",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00382",
+      "final": "United States (U.S.)",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states United States, but the reference specifies Las Vegas resorts contributed ~90% of EBITDAR, which is the correct region."
+    },
+    {
+      "id": "financebench_id_00394",
+      "final": "Corporate & Investment Bank",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies Corporate & Investment Bank as the segment with the highest net income in Q2 2022."
+    },
+    {
+      "id": "financebench_id_00407",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00438",
+      "final": "Yes, Adobe\u2019s operating margin improved in FY2022, rising from about 36% in FY2021 to roughly 38% in FY2022, indicating an improving operating margin profile.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states Adobe\u2019s operating margin improved, but the reference shows it actually declined from 36.8% to 34.6%."
+    },
+    {
+      "id": "financebench_id_00460",
+      "final": "No change (0)",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states no change, but the reference indicates a decline from 982 to 969 stores."
+    },
+    {
+      "id": "financebench_id_00476",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00499",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00517",
+      "final": "Yes. Defense, Space & Security (~45%) and Commercial Airplanes (~26%)",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives incorrect percentages for the categories; it states Defense ~45% and Commercial Airplanes ~26%, whereas the reference says 39% and 35% respectively."
+    },
+    {
+      "id": "financebench_id_00521",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00540",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00552",
+      "final": "Yes, Microsoft increased its debt on the balance sheet from FY2022 to FY2023.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer contradicts the reference by stating an increase in debt, whereas the reference indicates a decrease of $2.5\u202fbn."
+    },
+    {
+      "id": "financebench_id_00563",
+      "final": "Computing and Graphics",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00566",
+      "final": "Yes, Verizon increased its debt on the balance sheet between the 2021 and 2022 fiscal periods.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states Verizon increased its debt, but the reference indicates the debt actually decreased by $229\u202fmillion."
+    },
+    {
+      "id": "financebench_id_00585",
+      "final": "~5\u202fpercentage\u2011point decrease",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives incorrect tax rates (20.5% and 15.5%) that do not match the reference rates of 0.62% and \u201314.76%."
+    },
+    {
+      "id": "financebench_id_00591",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00601",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00603",
+      "final": "Higher inventory purchases to meet anticipated demand and support growth initiatives",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer attributes the inventory rise to higher purchases for demand and growth, whereas the reference states it was driven by the opening of 47 new stores."
+    },
+    {
+      "id": "financebench_id_00606",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00669",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00678",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00684",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00685",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00702",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00723",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00735",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00746",
+      "final": "None",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that Ulta Beauty has no debt securities registered for trading on a national securities exchange as of FY2023."
+    },
+    {
+      "id": "financebench_id_00757",
+      "final": "Yes, AMD disclosed customer concentration in its FY22 filing.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer does not state the specific 16% figure for the single customer, which is the key detail in the reference."
+    },
+    {
+      "id": "financebench_id_00790",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00799",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00807",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00839",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00859",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00882",
+      "final": "$5.0\u202fbillion",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states $5.0\u202fbillion, but the reference answer specifies $8.4\u202fbillion."
+    },
+    {
+      "id": "financebench_id_00941",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00956",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00995",
+      "final": "CPU processors (Ryzen, EPYC, semi\u2011custom), GPU graphics processors (Radeon), semi\u2011custom/embedded SoCs, and related software and support services",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer omits key product categories such as DPUs, FPGAs, Adaptive SoCs, APUs, chipsets, and development services, which are explicitly listed in the reference."
+    },
+    {
+      "id": "financebench_id_01009",
+      "final": "North America, Latin America, Europe, Sub\u2011Saharan Africa, Asia, MENA",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer omits several key regions (Middle East, South Asia, Asia Pacific, Australia, New Zealand, China) and mislabels Africa as Sub\u2011Saharan Africa, so it does not match the reference."
+    },
+    {
+      "id": "financebench_id_01028",
+      "final": "United States, Canada, United Kingdom, Mexico, and other major markets worldwide",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer lists Canada, United Kingdom, Mexico, and vague \u201cother major markets worldwide\u201d instead of the specific regions EMEA, APAC, and LACC given in the reference."
+    },
+    {
+      "id": "financebench_id_01077",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01107",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01254",
+      "final": "MGM Resorts did not pay dividends to common shareholders in FY2022.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states MGM did not pay dividends, contradicting the reference which says they did pay $0.01 per share."
+    },
+    {
+      "id": "financebench_id_01275",
+      "final": "Operating activities",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies operating activities as the source of the most cash flow for Best Buy in FY2023, matching the reference."
+    },
+    {
+      "id": "financebench_id_01279",
+      "final": "Operating activities",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies Operations as the activity that brought in the most cash flow for AMD in FY22."
+    },
+    {
+      "id": "financebench_id_01290",
+      "final": "Commercial airlines and the U.S. government (Defense & NASA)",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies commercial airlines and the U.S. government (including Defense and NASA) as Boeing\u2019s primary customers in FY2022, matching the reference."
+    },
+    {
+      "id": "financebench_id_01328",
+      "final": "0",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states 0, but the reference indicates restructuring costs of $411\u202fmillion."
+    },
+    {
+      "id": "financebench_id_01346",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01474",
+      "final": "Pepsico raised FY2023 guidance due to stronger\u2011than\u2011expected Q1 sales growth from price hikes, solid volume and improved margins, indicating higher earnings and cash flow for the year.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that Pepsico raised its FY2023 guidance because of a strong start in Q1, citing sales growth, price increases, volume, and margins, which aligns with the reference."
+    },
+    {
+      "id": "financebench_id_01476",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01482",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01484",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01487",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01490",
+      "final": "$2.5\u202fbillion",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states $2.5\u202fbillion, whereas the reference indicates a gain of approximately $20\u202fbillion."
+    },
+    {
+      "id": "financebench_id_01858",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01911",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01928",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01930",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01964",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01981",
+      "final": "Yes, American Express retained its card members in 2022.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference conclusion that American Express retained card members in 2022."
+    },
+    {
+      "id": "financebench_id_02049",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_02119",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_02419",
+      "final": "No spin\u2011off",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The reference states Pfizer is spinning off Upjohn, but the answer claims no spin\u2011off."
+    },
+    {
+      "id": "financebench_id_02608",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_02987",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03029",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03069",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03282",
+      "final": "$5,618 million",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives $5,618 million, which differs from the reference $5,466 million by more than 1%."
+    },
+    {
+      "id": "financebench_id_03471",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03473",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03718",
+      "final": "1.1\u202f%",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states 1.1% but the reference answer is 0.4%."
+    },
+    {
+      "id": "financebench_id_03838",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03849",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03856",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03882",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04103",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04254",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04302",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04412",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04458",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04481",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04660",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04735",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_06247",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_06741",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_07507",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_07661",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_08135",
+      "final": "30.7%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer\u2019s 30.7% is within 1% of the reference 30.8%."
+    },
+    {
+      "id": "financebench_id_08286",
+      "final": "11588 million USD",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference figure of $11,588 million."
+    },
+    {
+      "id": "financebench_id_09724",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_10285",
+      "final": "30,000 million USD",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives 30,000 million USD, which does not match the reference value of 12,645 million USD."
+    },
+    {
+      "id": "financebench_id_10420",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_10499",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    }
+  ]
+}
