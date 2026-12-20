@@ -1,0 +1,374 @@
+{
+  "kind": "answers",
+  "date": "2026-12-20T08:42:13+00:00",
+  "config": {
+    "split": "dev",
+    "mode": "no_retrieval",
+    "setting": "all",
+    "answer_model": "openai/gpt-oss-120b",
+    "judge_model": "openai/gpt-oss-20b",
+    "context_chunks": 8,
+    "embed_model": "voyage-4",
+    "chunk_size": 2000,
+    "overlap": 200
+  },
+  "summary": {
+    "questions": 50,
+    "accuracy": 0.12,
+    "incorrect": 0.26,
+    "refused": 0.62,
+    "errors": 0
+  },
+  "results": [
+    {
+      "id": "financebench_id_00005",
+      "final": "Positive working capital: $2.0\u202fbillion",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states working capital of $2.0\u202fbillion, whereas the reference indicates $831\u202fmillion."
+    },
+    {
+      "id": "financebench_id_00206",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00464",
+      "final": "Yes",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer confirms Boeing\u2019s business is subject to cyclicality, matching the reference."
+    },
+    {
+      "id": "financebench_id_00494",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00605",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00651",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00705",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00711",
+      "final": "\u22485.5 times",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states an inventory turnover of about 5.5\u00d7, whereas the reference answer indicates JnJ sold its inventory 2.7 times in FY2022."
+    },
+    {
+      "id": "financebench_id_00720",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00724",
+      "final": "Europe",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states Europe, but the reference indicates Developed Rest of the World."
+    },
+    {
+      "id": "financebench_id_00822",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00917",
+      "final": "Higher gross profit from increased CPU and EPYC sales, better product mix and pricing, with slower expense growth drove the operating margin change in FY\u202f2022.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states the margin improved due to higher gross profit, whereas the reference indicates the operating income decreased because of amortization of intangible assets from the Xilinx acquisition."
+    },
+    {
+      "id": "financebench_id_01079",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01091",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01148",
+      "final": "Packaging industry",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies Amcor\u2019s industry as packaging, matching the reference."
+    },
+    {
+      "id": "financebench_id_01163",
+      "final": "Operating activities",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies operating activities as providing the highest cash flow for Nike in FY2023, matching the reference."
+    },
+    {
+      "id": "financebench_id_01198",
+      "final": "Higher Ryzen, EPYC, and Radeon sales drove FY22 revenue change.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer cites Ryzen and Radeon sales, which are not mentioned in the reference; it omits the key drivers of EPYC, semi\u2011custom, and Xilinx embedded product sales."
+    },
+    {
+      "id": "financebench_id_01226",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01244",
+      "final": "Yes",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer confirms that CVS Health paid dividends in Q2 FY2022, matching the reference statement."
+    },
+    {
+      "id": "financebench_id_01319",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01351",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01488",
+      "final": "Consumer Health segment",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies the Consumer Health segment as the discontinued operation."
+    },
+    {
+      "id": "financebench_id_01491",
+      "final": "$13.2\u202fbillion",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference amount of $13.2\u202fbillion."
+    },
+    {
+      "id": "financebench_id_01865",
+      "final": "Safety and Industrial",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The reference states the consumer segment shrank, not Safety and Industrial."
+    },
+    {
+      "id": "financebench_id_01902",
+      "final": "Consumer Electronics",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The reference states the entertainment segment had the highest growth, not Consumer Electronics."
+    },
+    {
+      "id": "financebench_id_01912",
+      "final": "Macau",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states Macau, but the reference indicates MGM China had the worst topline performance."
+    },
+    {
+      "id": "financebench_id_01935",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01936",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_02024",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_02416",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_02981",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03031",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03531",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_03620",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04080",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04171",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04209",
+      "final": "66,500 USD millions",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states $66,500 million, which differs from the reference figure of $59,268 million."
+    },
+    {
+      "id": "financebench_id_04417",
+      "final": "5,018",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer 5,018 million differs from the reference 5,409 million by more than 1%."
+    },
+    {
+      "id": "financebench_id_04672",
+      "final": "9.5",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer 9.5 billion does not match the reference figure of 8.70 billion."
+    },
+    {
+      "id": "financebench_id_04700",
+      "final": "16,792 million USD",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives 16,792\u202fmillion USD, which does not match the reference figure of 32,780\u202fmillion USD."
+    },
+    {
+      "id": "financebench_id_04784",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04854",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04980",
+      "final": "7.5\u202fbillion USD",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states $7.5\u202fbillion, but the reference answer is $4.60\u202fbillion."
+    },
+    {
+      "id": "financebench_id_05718",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_05915",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_06272",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_06655",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_07966",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_10130",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_10136",
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    }
+  ]
+}
