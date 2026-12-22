@@ -5,6 +5,8 @@ OVERLAP = 200
 
 
 def chunk_text(text: str, size: int = CHUNK_SIZE, overlap: int = OVERLAP) -> list[str]:
+    if not 0 <= overlap < size // 2:
+        raise ValueError(f"overlap must be between 0 and size // 2 (got {overlap=}, {size=})")
     text = text.strip()
     if not text:
         return []

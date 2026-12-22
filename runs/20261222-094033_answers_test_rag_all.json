@@ -1,0 +1,1480 @@
+{
+  "kind": "answers",
+  "date": "2026-12-22T09:40:33+00:00",
+  "config": {
+    "split": "test",
+    "mode": "rag",
+    "setting": "all",
+    "answer_provider": "cerebras",
+    "answer_model": "gpt-oss-120b",
+    "judge_model": "openai/gpt-oss-20b",
+    "context_chunks": 8,
+    "embed_model": "voyage-4",
+    "chunk_size": 2000,
+    "overlap": 200
+  },
+  "summary": {
+    "questions": 100,
+    "accuracy": 0.55,
+    "incorrect": 0.27,
+    "refused": 0.18,
+    "errors": 0,
+    "gold_seen": 0.74
+  },
+  "results": [
+    {
+      "id": "financebench_id_00070",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMERICANWATERWORKS_2022_10K",
+          81
+        ],
+        [
+          "AMERICANWATERWORKS_2022_10K",
+          80
+        ]
+      ],
+      "final": "Negative working capital ($\u20111,561\u202fmillion)",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that American Water Works had negative working capital of \u2013$1,561\u202fmillion in FY\u202f2022, matching the reference."
+    },
+    {
+      "id": "financebench_id_00080",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "PAYPAL_2022_10K",
+          60
+        ]
+      ],
+      "final": "Yes, PayPal has positive working capital of $12,416\u202fmillion in FY\u202f2022.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives $12,416\u202fmillion (\u2248$12.4\u202fBn) as working capital, while the reference states PayPal\u2019s working capital is about $1.6\u202fBn."
+    },
+    {
+      "id": "financebench_id_00215",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "VERIZON_2022_10K",
+          22
+        ],
+        [
+          "VERIZON_2022_10K",
+          20
+        ]
+      ],
+      "final": "Yes, Verizon is capital intensive (FY\u202f2022 capex \u2248 $23.1\u202fbillion, about 17% of revenue).",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives a capex-to-revenue percentage (~17%) instead of the capital intensity ratio (~2.77) stated in the reference."
+    },
+    {
+      "id": "financebench_id_00216",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00222",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00283",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "Pfizer_2023Q2_10Q",
+          40
+        ],
+        [
+          "PFIZER_2021_10K",
+          31
+        ]
+      ],
+      "final": "$700\u202fmillion",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states $700\u202fmillion, which does not match the reference figure of 77.78\u202fmillion."
+    },
+    {
+      "id": "financebench_id_00288",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BESTBUY_2024Q2_10Q",
+          19
+        ]
+      ],
+      "final": "No",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states an increase, contradicting the reference which reports a ~42% decline."
+    },
+    {
+      "id": "financebench_id_00299",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "JPMORGAN_2021Q1_10Q",
+          27
+        ],
+        [
+          "JPMORGAN_2021Q1_10Q",
+          19
+        ],
+        [
+          "JPMORGAN_2021Q1_10Q",
+          22
+        ]
+      ],
+      "final": "Commercial Banking \u2013 $2,393\u202fmillion",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states Commercial Banking had the lowest net revenue, but the reference indicates Corporate had the lowest net revenue of \u2013$473\u202fmillion."
+    },
+    {
+      "id": "financebench_id_00302",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00382",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "MGMRESORTS_2022_10K",
+          40
+        ]
+      ],
+      "final": "Las Vegas Strip Resorts \u2013 $3,142,308\u202fthousand",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies Las Vegas resorts as the region with the highest EBITDAR contribution for FY2022."
+    },
+    {
+      "id": "financebench_id_00394",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00407",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "MGMRESORTS_2023Q2_10Q",
+          10
+        ]
+      ],
+      "final": "Corporate bonds \u2013 $416,420\u202fthousand",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies corporate bonds as the largest short\u2011term investment and provides the matching figure."
+    },
+    {
+      "id": "financebench_id_00438",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "ADOBE_2022_10K",
+          53
+        ]
+      ],
+      "final": "No, the operating margin declined from about 36.8% in FY2021 to about 34.7% in FY2022.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference numbers within the allowed tolerance and correctly states the decline."
+    },
+    {
+      "id": "financebench_id_00460",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BESTBUY_2024Q2_10Q",
+          16
+        ]
+      ],
+      "final": "-22 stores",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives 908 vs 930 (\u201122 stores) whereas the reference states 982 vs 969 (\u201113 stores)."
+    },
+    {
+      "id": "financebench_id_00476",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMERICANEXPRESS_2022_10K",
+          0
+        ]
+      ],
+      "final": "No debt securities are registered under American Express as of 2022.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that no debt securities are registered under American Express as of 2022, matching the reference."
+    },
+    {
+      "id": "financebench_id_00499",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "3M_2022_10K",
+          38
+        ],
+        [
+          "3M_2022_10K",
+          33
+        ]
+      ],
+      "final": "Yes, 3M is capital\u2011intensive (FY2022 capital spending $1.749\u202fbillion)",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The final answer states that 3M is capital\u2011intensive, contradicting the reference answer which says it is not."
+    },
+    {
+      "id": "financebench_id_00517",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "BOEING_2022_10K",
+          30
+        ]
+      ],
+      "final": "Yes, Commercial Airplanes represent more than 20% of Boeing's FY\u202f2022 revenue.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer only lists Commercial Airplanes, omitting Defence and Services, which also exceed 20%."
+    },
+    {
+      "id": "financebench_id_00521",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00540",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00552",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00563",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMD_2022_10K",
+          47
+        ]
+      ],
+      "final": "Data Center",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies the Data Center segment as having the largest proportional sales increase."
+    },
+    {
+      "id": "financebench_id_00566",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "VERIZON_2022_10K",
+          55
+        ]
+      ],
+      "final": "No, debt decreased slightly.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that Verizon\u2019s debt decreased, matching the reference figure of a $229\u202fmillion drop."
+    },
+    {
+      "id": "financebench_id_00585",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00591",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00601",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "BESTBUY_2023_10K",
+          25
+        ],
+        [
+          "BESTBUY_2023_10K",
+          26
+        ]
+      ],
+      "final": "Lower short\u2011term incentive compensation expense and favorable foreign\u2011currency rates drove the SG&A reduction.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer cites foreign\u2011currency rates and short\u2011term incentive compensation, whereas the reference attributes the reduction to lower marketing expenses and incentive\u2011compensation leverage tied to higher sales."
+    },
+    {
+      "id": "financebench_id_00603",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "ULTABEAUTY_2023_10K",
+          40
+        ]
+      ],
+      "final": "The increase was driven by $54\u202fmillion from new stores, $25\u202fmillion from new brand launches, and $25\u202fmillion from higher inventory costs.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer adds additional drivers and specific dollar amounts that are not mentioned in the reference answer, which only cites the opening of 47 new stores as the cause."
+    },
+    {
+      "id": "financebench_id_00606",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00669",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          10
+        ]
+      ],
+      "final": "Gross margin declined 0.9\u202fpercentage points (from 68.2% to 67.3%) due to higher cost of products sold.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer attributes the margin change solely to higher cost of products sold, omitting the specific drivers (COVID\u201119 vaccine exit costs, currency impacts, commodity inflation, supply\u2011chain benefits) listed in the reference."
+    },
+    {
+      "id": "financebench_id_00678",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "BOEING_2022_10K",
+          30
+        ]
+      ],
+      "final": "Improving (operating margin rose to\u202f\u20119.2\u202f% in 2022 from\u202f\u201133.2\u202f% in 2021, indicating a better gross\u2011margin profile for the Commercial Airplanes segment).",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer cites operating margin changes instead of the actual gross margin figures and percentages given in the reference."
+    },
+    {
+      "id": "financebench_id_00684",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMCOR_2023_10K",
+          28
+        ],
+        [
+          "AMCOR_2023_10K",
+          49
+        ]
+      ],
+      "final": "No, gross margin declined (FY2023\u202f\u2248\u202f18.5% vs FY2022\u202f\u2248\u202f19.4%).",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that AMCOR\u2019s gross margin declined (\u224818.5% vs 19.4% in FY2022), matching the reference\u2019s claim of a slight decline."
+    },
+    {
+      "id": "financebench_id_00685",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "BESTBUY_2017_10K",
+          30
+        ],
+        [
+          "BESTBUY_2019_10K",
+          29
+        ]
+      ],
+      "final": "Yes, Best\u202fBuy\u2019s gross margins have been historically consistent (fluctuations \u2264\u202f2\u202f%).",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that Best\u202fBuy\u2019s gross margins have been historically consistent, with fluctuations within roughly 2\u202f% each year, matching the reference conclusion."
+    },
+    {
+      "id": "financebench_id_00702",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "PFIZER_2021_10K",
+          78
+        ]
+      ],
+      "final": "Yes",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies the gain on the Consumer Healthcare JV transaction as the event that increased net income in 2019."
+    },
+    {
+      "id": "financebench_id_00723",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00735",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "PEPSICO_2022_10K",
+          24
+        ]
+      ],
+      "final": "Yes",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer contradicts the reference by claiming material legal battles exist, whereas the reference states none exist."
+    },
+    {
+      "id": "financebench_id_00746",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00757",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMD_2022_10K",
+          11
+        ],
+        [
+          "AMD_2022_10K",
+          68
+        ]
+      ],
+      "final": "Yes",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer omits the key detail that one customer accounted for 16% of consolidated net revenue."
+    },
+    {
+      "id": "financebench_id_00790",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "CVSHEALTH_2022_10K",
+          88
+        ],
+        [
+          "CVSHEALTH_2022_10K",
+          109
+        ]
+      ],
+      "final": "Yes",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that CVS Health is capital-intensive, matching the reference conclusion."
+    },
+    {
+      "id": "financebench_id_00799",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00807",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "3M_2023Q2_10Q",
+          4
+        ]
+      ],
+      "final": "Quick ratio \u2248\u202f0.96 (below\u202f1.0) \u2013 modest liquidity",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states the quick ratio as 0.96, below 1.0, indicating a modest liquidity position, matching the reference."
+    },
+    {
+      "id": "financebench_id_00839",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "FOOTLOCKER_2022_8K_dated_2022-08-19",
+          1
+        ]
+      ],
+      "final": "No",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer contradicts the reference by stating no prior CEO experience in a similar company, whereas the reference confirms she was CEO of Ulta Beauty, a similar retail company."
+    },
+    {
+      "id": "financebench_id_00859",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "VERIZON_2021_10K",
+          46
+        ]
+      ],
+      "final": "$32.5\u202fbillion",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies cross currency swaps as the highest notional derivative instrument and gives the notional value as $32.5\u202fbillion, matching the reference figure of $32,502\u202fmillion within the allowed tolerance."
+    },
+    {
+      "id": "financebench_id_00882",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "PEPSICO_2023_8K_dated-2023-05-30",
+          1
+        ]
+      ],
+      "final": "$8.2\u202fbillion",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states $8.2\u202fbillion, but the reference answer is $8.4\u202fbillion."
+    },
+    {
+      "id": "financebench_id_00941",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "3M_2023Q2_10Q",
+          0
+        ]
+      ],
+      "final": "1.500% Notes due\u202f2026 (MMM26), 1.750% Notes due\u202f2030 (MMM30), 1.500% Notes due\u202f2031 (MMM31)",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer lists the same three debt securities (1.500% Notes due 2026, 1.750% Notes due 2030, 1.500% Notes due 2031) as the reference."
+    },
+    {
+      "id": "financebench_id_00956",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          0
+        ]
+      ],
+      "final": "No",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that JnJ\u2019s FY2022 sales grew only 1.3%, indicating modest growth rather than high growth."
+    },
+    {
+      "id": "financebench_id_00995",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMD_2022_10K",
+          3
+        ],
+        [
+          "AMD_2022_10K",
+          5
+        ]
+      ],
+      "final": "Major products and services AMD sells (FY22): server CPUs, GPUs, DPUs, FPGAs, Adaptive SoCs, client CPUs/APUs/chipsets, discrete gaming GPUs, semi\u2011custom SoCs, embedded CPUs/GPUs/APUs, and IP licensing.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer lists all the product categories and services mentioned in the reference, including server CPUs, GPUs, DPUs, FPGAs, Adaptive SoCs, client CPUs/APUs/chipsets, discrete GPUs, semi\u2011custom SoCs, embedded CPUs/GPUs/APUs, and IP licensing, matching the reference within the allowed tolerance."
+    },
+    {
+      "id": "financebench_id_01009",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "PEPSICO_2022_10K",
+          68
+        ]
+      ],
+      "final": "United States, Mexico, Russia, Canada, China, United Kingdom, South Africa",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer lists only a few countries and omits several major regions (e.g., Latin America, Europe, Middle East, South Asia, Asia Pacific, Australia, New Zealand) that are part of Pepsico\u2019s FY2022 geographies."
+    },
+    {
+      "id": "financebench_id_01028",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "AMERICANEXPRESS_2022_10K",
+          4
+        ],
+        [
+          "AMERICANEXPRESS_2022_10K",
+          39
+        ]
+      ],
+      "final": "United Kingdom, European Union, Australia, Japan, Canada, Mexico",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer lists UK, EU, Australia, Japan, Canada, and Mexico, which does not match the reference geographies of United States, EMEA, APAC, and LACC."
+    },
+    {
+      "id": "financebench_id_01077",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01107",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "CVSHEALTH_2022_10K",
+          174
+        ],
+        [
+          "CVSHEALTH_2022_10K",
+          173
+        ],
+        [
+          "CVSHEALTH_2022_10K",
+          176
+        ],
+        [
+          "CVSHEALTH_2022_10K",
+          172
+        ]
+      ],
+      "final": "Yes",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that CVS Health has reported materially important ongoing legal battles in 2022, 2021, and 2020, matching the reference\u2019s conclusion."
+    },
+    {
+      "id": "financebench_id_01254",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "MGMRESORTS_2022_10K",
+          63
+        ]
+      ],
+      "final": "Yes",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer confirms dividends were paid in FY2022, matching the reference statement."
+    },
+    {
+      "id": "financebench_id_01275",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BESTBUY_2023_10K",
+          28
+        ],
+        [
+          "BESTBUY_2023_10K",
+          41
+        ]
+      ],
+      "final": "Operating activities",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies operating activities as providing the most cash flow ($1,824\u202fmillion) and matches the reference figure of $1.8\u202fbn."
+    },
+    {
+      "id": "financebench_id_01279",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMD_2022_10K",
+          50
+        ]
+      ],
+      "final": "Operating activities provided the most cash flow ($3,565\u202fmillion)",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that operating activities provided the most cash flow for AMD in FY22."
+    },
+    {
+      "id": "financebench_id_01290",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "BOEING_2018_10K",
+          2
+        ]
+      ],
+      "final": "Commercial airlines and the U.S. Department of Defense",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies commercial airlines and the U.S. Department of Defense as Boeing\u2019s primary customers, matching the reference."
+    },
+    {
+      "id": "financebench_id_01328",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "PEPSICO_2022_10K",
+          63
+        ]
+      ],
+      "final": "$411\u202fmillion",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference figure of $411\u202fmillion."
+    },
+    {
+      "id": "financebench_id_01346",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "CORNING_2022_10K",
+          76
+        ]
+      ],
+      "final": "2.7 percentage points",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives 20.2% to 22.9% (2.7 pp) instead of the reference 20% to 23% (3 pp)."
+    },
+    {
+      "id": "financebench_id_01474",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "PEPSICO_2023Q1_EARNINGS",
+          0
+        ]
+      ],
+      "final": "PepsiCo raised its FY\u202f2023 guidance because of a strong Q1 start, with resilient categories and geographies and solid performance.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that PepsiCo raised its FY\u202f2023 guidance due to a strong Q1 start, matching the reference."
+    },
+    {
+      "id": "financebench_id_01476",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "PEPSICO_2023Q1_EARNINGS",
+          0
+        ]
+      ],
+      "final": "1 percentage point",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that Pepsico raised its full year guidance by 1 percentage point."
+    },
+    {
+      "id": "financebench_id_01482",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "PEPSICO_2023_8K_dated-2023-05-05",
+          3
+        ]
+      ],
+      "final": "Defeated \u2013 For 19,718,780 votes, Against 977,228,788 votes",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states the proposal was defeated and provides the vote counts, matching the reference."
+    },
+    {
+      "id": "financebench_id_01484",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          7
+        ]
+      ],
+      "final": "US sales grew 2.9% vs International sales down ~11.5% in FY2022.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives US sales growth of 2.9% and international decline of 11.5%, which contradicts the reference of 3.0% growth and 0.6% decline."
+    },
+    {
+      "id": "financebench_id_01487",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+          9
+        ]
+      ],
+      "final": "Yes, it increased by approximately 0.1% of sales",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that net earnings as a percent of sales rose from about 20.0% in Q2 FY2022 to about 20.1% in Q2 FY2023, matching the reference."
+    },
+    {
+      "id": "financebench_id_01490",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          3
+        ]
+      ],
+      "final": "$20\u202fbillion",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference amount of approximately $20\u202fbillion."
+    },
+    {
+      "id": "financebench_id_01858",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "3M_2022_10K",
+          40
+        ],
+        [
+          "3M_2023Q2_10Q",
+          72
+        ],
+        [
+          "3M_2022_10K",
+          25
+        ],
+        [
+          "3M_2018_10K",
+          47
+        ]
+      ],
+      "final": "Yes",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer confirms a stable dividend trend and cites 65 consecutive years of increases, matching the reference."
+    },
+    {
+      "id": "financebench_id_01911",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "MGMRESORTS_2022_10K",
+          44
+        ],
+        [
+          "MGMRESORTS_2022_10K",
+          41
+        ]
+      ],
+      "final": "5.87",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives a positive ratio (5.87) while the reference states the ratio is zero due to negative adjusted EBIT."
+    },
+    {
+      "id": "financebench_id_01928",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMCOR_2023Q4_EARNINGS",
+          11
+        ]
+      ],
+      "final": "$2,018\u202fmillion",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference figure of $2,018\u202fmillion."
+    },
+    {
+      "id": "financebench_id_01930",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMCOR_2023_10K",
+          31
+        ]
+      ],
+      "final": "$98\u202fmillion",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states a $98\u202fmillion increase, but the reference says the real growth was flat."
+    },
+    {
+      "id": "financebench_id_01964",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01981",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMERICANEXPRESS_2022_10K",
+          44
+        ]
+      ],
+      "final": "Yes",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer confirms that American Express retained card members in 2022, matching the reference."
+    },
+    {
+      "id": "financebench_id_02049",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "JPMORGAN_2023Q2_10Q",
+          84
+        ]
+      ],
+      "final": "Yes, the risk decreased.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer confirms the risk decreased and provides consistent figures."
+    },
+    {
+      "id": "financebench_id_02119",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "JPMORGAN_2021Q1_10Q",
+          80
+        ],
+        [
+          "JPMORGAN_2021Q1_10Q",
+          2
+        ]
+      ],
+      "final": "$92.73 per share",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives $92.73 per share, which does not match the reference figure of $66.56 per share."
+    },
+    {
+      "id": "financebench_id_02419",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "Pfizer_2023Q2_10Q",
+          40
+        ]
+      ],
+      "final": "Yes, Pfizer is spinning off its Upjohn business.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that Pfizer is spinning off its Upjohn business, matching the reference."
+    },
+    {
+      "id": "financebench_id_02608",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BESTBUY_2017_10K",
+          30
+        ]
+      ],
+      "final": "2.8%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference value of 2.8% and provides consistent supporting details."
+    },
+    {
+      "id": "financebench_id_02987",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          37
+        ],
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          89
+        ]
+      ],
+      "final": "24.26",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference calculation and result."
+    },
+    {
+      "id": "financebench_id_03029",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "3M_2018_10K",
+          59
+        ]
+      ],
+      "final": "$1,577 million",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference amount of $1577 million."
+    },
+    {
+      "id": "financebench_id_03069",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMD_2015_10K",
+          59
+        ],
+        [
+          "AMD_2015_10K",
+          55
+        ]
+      ],
+      "final": "4.2%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states a 4.2% D&A margin, matching the reference."
+    },
+    {
+      "id": "financebench_id_03282",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "NETFLIX_2017_10K",
+          44
+        ]
+      ],
+      "final": "$5,466.312 million",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference figure within the allowed 1% tolerance."
+    },
+    {
+      "id": "financebench_id_03471",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "GENERALMILLS_2020_10K",
+          49
+        ]
+      ],
+      "final": "0.68",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference value of 0.68."
+    },
+    {
+      "id": "financebench_id_03473",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "COCACOLA_2017_10K",
+          29
+        ],
+        [
+          "COCACOLA_2017_10K",
+          75
+        ]
+      ],
+      "final": "1.43%",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The calculated ROA of 1.43% does not match the reference value of 0.01 (1%)."
+    },
+    {
+      "id": "financebench_id_03718",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "LOCKHEEDMARTIN_2022_10K",
+          62
+        ]
+      ],
+      "final": "0.4%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference CAGR of 0.4% and provides the correct calculation."
+    },
+    {
+      "id": "financebench_id_03838",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "BLOCK_2020_10K",
+          61
+        ]
+      ],
+      "final": "101.5%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference figure of 101.5%."
+    },
+    {
+      "id": "financebench_id_03849",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "MGMRESORTS_2020_10K",
+          66
+        ],
+        [
+          "MGMRESORTS_2020_10K",
+          64
+        ]
+      ],
+      "final": "7.9%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference 7.9% and provides consistent breakdowns."
+    },
+    {
+      "id": "financebench_id_03856",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "ADOBE_2017_10K",
+          48
+        ],
+        [
+          "ADOBE_2017_10K",
+          56
+        ]
+      ],
+      "final": "0.83",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The calculated ratio matches the reference value of 0.83."
+    },
+    {
+      "id": "financebench_id_03882",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMCOR_2020_10K",
+          49
+        ]
+      ],
+      "final": "$1,615.9 million",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference value within the allowed tolerance."
+    },
+    {
+      "id": "financebench_id_04103",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "GENERALMILLS_2019_10K",
+          54
+        ],
+        [
+          "GENERALMILLS_2019_10K",
+          20
+        ]
+      ],
+      "final": "-3.64 days",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The calculated CCC of \u20133.64 days differs from the reference \u20133.7 days by more than 1%."
+    },
+    {
+      "id": "financebench_id_04254",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMERICANWATERWORKS_2021_10K",
+          85
+        ],
+        [
+          "AMERICANWATERWORKS_2021_10K",
+          87
+        ]
+      ],
+      "final": "$1,832 million",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference figure of $1,832 million."
+    },
+    {
+      "id": "financebench_id_04302",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "NIKE_2018_10K",
+          45
+        ]
+      ],
+      "final": "55.2%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer\u2019s average of 55.2% is within 1% of the reference 55.1%."
+    },
+    {
+      "id": "financebench_id_04412",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "LOCKHEEDMARTIN_2020_10K",
+          68
+        ],
+        [
+          "LOCKHEEDMARTIN_2020_10K",
+          38
+        ]
+      ],
+      "final": "1.33",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference value of 1.33."
+    },
+    {
+      "id": "financebench_id_04458",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "NETFLIX_2015_10K",
+          39
+        ],
+        [
+          "NETFLIX_2015_10K",
+          41
+        ]
+      ],
+      "final": "56.9%",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives 56.9% instead of the correct 5.4% margin."
+    },
+    {
+      "id": "financebench_id_04481",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04660",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BLOCK_2016_10K",
+          67
+        ]
+      ],
+      "final": "1.73",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The calculated ratio matches the reference value of 1.73."
+    },
+    {
+      "id": "financebench_id_04735",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_06247",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_06741",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "WALMART_2020_10K",
+          50
+        ],
+        [
+          "WALMART_2020_10K",
+          55
+        ]
+      ],
+      "final": "6.2%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states the 3\u2011year average unadjusted EBITDA margin as 6.2%, matching the reference."
+    },
+    {
+      "id": "financebench_id_07507",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "ADOBE_2016_10K",
+          61
+        ]
+      ],
+      "final": "65.4%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference percentage of 65.4%."
+    },
+    {
+      "id": "financebench_id_07661",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BLOCK_2020_10K",
+          89
+        ],
+        [
+          "BLOCK_2020_10K",
+          73
+        ]
+      ],
+      "final": "$381.6\u202fmillion",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer\u2019s figure ($381.6\u202fmillion) is within 1% of the reference ($382.00\u202fmillion)."
+    },
+    {
+      "id": "financebench_id_08135",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMAZON_2017_10K",
+          24
+        ],
+        [
+          "AMAZON_2017_10K",
+          68
+        ]
+      ],
+      "final": "30.8%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference answer of 30.8%."
+    },
+    {
+      "id": "financebench_id_08286",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMAZON_2019_10K",
+          37
+        ]
+      ],
+      "final": "$11,588 million",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference figure of $11,588 million."
+    },
+    {
+      "id": "financebench_id_09724",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "COCACOLA_2021_10K",
+          61
+        ]
+      ],
+      "final": "39.75%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The calculated margin 39.75% matches the reference 39.7% within the 1% tolerance."
+    },
+    {
+      "id": "financebench_id_10285",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BOEING_2018_10K",
+          51
+        ]
+      ],
+      "final": "$12,645 million",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference value of $12,645 million."
+    },
+    {
+      "id": "financebench_id_10420",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AES_2022_10K",
+          83
+        ],
+        [
+          "AES_2022_10K",
+          131
+        ]
+      ],
+      "final": "-1.53%",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The calculated ROA of -1.53% does not match the reference value of -0.02."
+    },
+    {
+      "id": "financebench_id_10499",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "KRAFTHEINZ_2019_10K",
+          49
+        ],
+        [
+          "KRAFTHEINZ_2019_10K",
+          51
+        ]
+      ],
+      "final": "6.25",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference value of 6.25."
+    }
+  ]
+}

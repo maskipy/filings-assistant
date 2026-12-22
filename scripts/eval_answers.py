@@ -66,12 +66,14 @@ with connect() as conn:
             with progress.open("a") as f:  # saved right away: a crash later loses nothing
                 f.write(json.dumps(row) + "\n")
         except Exception as exc:  # one failure must not kill the run
-            row |= {"verdict": "error", "reason": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            row |= {"verdict": "error", "reason": f"{type(exc).__name__}: {str(exc)[:500]}"}
         results.append(row)
         print(
             f"[{i}/{len(questions)}] {qid} {row['verdict']:9}  "
             f"final={row.get('final', '')!r}  gold={reference[:60]!r}"
         )
+        if row["verdict"] == "error":
+            print(f"    reason: {row['reason']}")
         time.sleep(args.pause)
 
 n = len(results)
