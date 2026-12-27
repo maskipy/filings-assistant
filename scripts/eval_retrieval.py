@@ -16,6 +16,7 @@ parser.add_argument("--setting", choices=["all", "within_doc"], default="all")
 parser.add_argument("--only-doc", help="only score questions about this filing")
 parser.add_argument("--k", type=int, default=5, help="pages kept")
 parser.add_argument("--n", type=int, default=20, help="chunks fetched before merging into pages")
+parser.add_argument("--chunks-table", default="chunks", help="chunks table to search")
 args = parser.parse_args()
 
 QUESTIONS = """SELECT id, doc_name, question, evidence FROM questions
@@ -30,7 +31,10 @@ with connect() as conn:
     for qid, doc, question, evidence in questions:
         gold = {(e["doc_name"], e["evidence_page_num"]) for e in evidence}
         scope = doc if args.setting == "within_doc" else None
-        ranked = top_pages(search_chunks(conn, question, n=args.n, doc_name=scope), k=args.k)
+        ranked = top_pages(
+            search_chunks(conn, question, n=args.n, doc_name=scope, table=args.chunks_table),
+            k=args.k,
+        )
         results.append(
             {
                 "id": qid,
@@ -53,6 +57,7 @@ config = {
     "only_doc": args.only_doc,
     "k": args.k,
     "n_chunks": args.n,
+    "chunks_table": args.chunks_table,
     "embed_model": embed.MODEL,
     "dim": embed.DIM,
     "chunk_size": chunking.CHUNK_SIZE,

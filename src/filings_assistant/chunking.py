@@ -27,3 +27,18 @@ def chunk_text(text: str, size: int = CHUNK_SIZE, overlap: int = OVERLAP) -> lis
             break
         start = end - overlap  # overlap keeps context that straddles a cut
     return chunks
+
+
+def compact_tables(text: str) -> str:
+    """Strip the padding Docling adds inside Markdown table rows; other lines are unchanged."""
+    out = []
+    for line in text.split("\n"):
+        if not line.lstrip().startswith("|"):
+            out.append(line)
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        # a separator row has only -/: in every cell; an empty cell is not a separator
+        if all(c and set(c) <= {"-", ":"} for c in cells):
+            cells = ["---"] * len(cells)
+        out.append("| " + " | ".join(cells) + " |")
+    return "\n".join(out)

@@ -4,30 +4,31 @@ import argparse
 import time
 
 import numpy as np
-import psycopg
-from pgvector.psycopg import register_vector
+from psycopg import sql
 
-from filings_assistant.config import settings
+from filings_assistant.db import connect
 from filings_assistant.embed import embed_documents
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--doc", help="only embed this filing (doc_name)")
+parser.add_argument("--table", default="chunks", help="chunks table to embed")
 parser.add_argument("--batch", type=int, default=128, help="chunks per request")
 parser.add_argument("--pause", type=float, default=0, help="seconds to wait between requests")
 args = parser.parse_args()
 
-PENDING = """SELECT id, text FROM chunks
+TABLE = sql.Identifier(args.table)
+PENDING = sql.SQL("""SELECT id, text FROM {table}
              WHERE embedding IS NULL AND (%(doc)s::text IS NULL OR doc_name = %(doc)s)
-             ORDER BY id LIMIT %(n)s"""
+             ORDER BY id LIMIT %(n)s""").format(table=TABLE)
+UPDATE = sql.SQL("UPDATE {table} SET embedding = %s WHERE id = %s").format(table=TABLE)
 
-with psycopg.connect(settings.database_url) as conn:
-    register_vector(conn)
+with connect() as conn:
     done = 0
     while rows := conn.execute(PENDING, {"doc": args.doc, "n": args.batch}).fetchall():
         vectors = embed_documents([text for _, text in rows])
         with conn.cursor() as cur:
             cur.executemany(
-                "UPDATE chunks SET embedding = %s WHERE id = %s",
+                UPDATE,
                 [
                     (np.array(v, dtype=np.float32), cid)
                     for (cid, _), v in zip(rows, vectors, strict=True)

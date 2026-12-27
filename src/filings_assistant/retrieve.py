@@ -2,26 +2,32 @@
 
 import numpy as np
 import psycopg
+from psycopg import sql
 
 from filings_assistant.embed import embed_query
 from filings_assistant.metrics import Page
 
-SEARCH = """
+SEARCH = sql.SQL("""
 SELECT doc_name, page_num, 1 - (embedding <=> %(q)s) AS similarity, text
-FROM chunks
+FROM {table}
 WHERE embedding IS NOT NULL AND (%(doc)s::text IS NULL OR doc_name = %(doc)s)
 ORDER BY embedding <=> %(q)s
 LIMIT %(n)s
-"""
+""")
 
 Hit = tuple[str, int, float, str]  # (doc_name, page_num, similarity, text)
 
 
 def search_chunks(
-    conn: psycopg.Connection, question: str, n: int = 20, doc_name: str | None = None
+    conn: psycopg.Connection,
+    question: str,
+    n: int = 20,
+    doc_name: str | None = None,
+    table: str = "chunks",
 ) -> list[Hit]:
     q = np.array(embed_query(question), dtype=np.float32)
-    return conn.execute(SEARCH, {"q": q, "doc": doc_name, "n": n}).fetchall()
+    query = SEARCH.format(table=sql.Identifier(table))  # a table name can't be a %s parameter
+    return conn.execute(query, {"q": q, "doc": doc_name, "n": n}).fetchall()
 
 
 def top_pages(hits: list[Hit], k: int = 5) -> list[Page]:
