@@ -97,14 +97,18 @@ def split_table(table: str, size: int) -> list[str]:
 def structure_chunks(
     text: str, size: int = CHUNK_SIZE, heading: str = ""
 ) -> tuple[list[tuple[str, str]], str]:
-    """Pack whole blocks into chunks of at most size characters.
+    """Pack whole blocks into chunks of about size characters.
 
-    A heading starts a new chunk; a table is never cut mid-row (a long table is split with its
-    header repeated); a long paragraph falls back to chunk_text. Returns (heading, chunk) pairs
-    and the last heading, so the caller can carry it to the next page of the same filing.
+    A heading starts a new chunk, but a heading is never left alone: consecutive headings stay
+    together, a heading stays with the block that follows it (the chunk may then exceed size by
+    the heading's length), and headings at the end of a page are dropped (they are still carried
+    to the next page). A table is never cut mid-row (a long table is split with its header
+    repeated); a long paragraph falls back to chunk_text. Returns (heading, chunk) pairs and the
+    last heading, so the caller can carry it to the next page of the same filing.
     """
     chunks: list[tuple[str, str]] = []
     current: list[str] = []
+    only_headings = False  # True while current holds nothing but headings
     current_heading = heading
 
     def flush() -> None:
@@ -114,16 +118,22 @@ def structure_chunks(
 
     for kind, block in split_blocks(text):
         if kind == "heading":
-            flush()
-            heading = current_heading = HEADING.sub("", block).strip()
+            if not only_headings:
+                flush()
+                current_heading = HEADING.sub("", block).strip()
+            heading = HEADING.sub("", block).strip()
             current.append(block)
+            only_headings = True
             continue
         pieces = [block]
         if len(block) > size:
             pieces = split_table(block, size) if kind == "table" else chunk_text(block, size)
         for piece in pieces:
-            if current and len("\n\n".join([*current, piece])) > size:
+            if current and not only_headings and len("\n\n".join([*current, piece])) > size:
                 flush()
             current.append(piece)
+            only_headings = False
+    if only_headings:
+        current.clear()  # headings at the end of the page: carried to the next page instead
     flush()
     return chunks, heading

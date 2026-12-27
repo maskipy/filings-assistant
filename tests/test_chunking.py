@@ -76,3 +76,22 @@ def test_long_paragraph_falls_back_to_chunk_text():
     text = " ".join(f"word{i}" for i in range(1000))
     chunks, _ = structure_chunks(text, size=2000)
     assert len(chunks) > 1 and all(len(c) <= 2000 for _, c in chunks)
+
+
+def test_heading_stays_with_a_long_table():
+    rows = "\n".join(f"| Row {i} | {i},000 |" for i in range(200))
+    chunks, _ = structure_chunks(f"## A\n\n| Item | 2022 |\n| --- | --- |\n{rows}", size=500)
+    assert chunks[0][1].startswith("## A\n\n| Item | 2022 |")
+    assert all(heading == "A" for heading, _ in chunks)
+
+
+def test_consecutive_headings_stay_together():
+    chunks, last = structure_chunks("## PART I\n\n## Business\n\nText.")
+    assert chunks == [("PART I", "## PART I\n\n## Business\n\nText.")]
+    assert last == "Business"
+
+
+def test_heading_at_end_of_page_is_carried_not_kept():
+    chunks, last = structure_chunks("Some text.\n\n## Next section")
+    assert chunks == [("", "Some text.")]
+    assert last == "Next section"
