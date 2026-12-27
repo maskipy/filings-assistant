@@ -1,5 +1,7 @@
 """Split page text into overlapping chunks that never cross a page boundary."""
 
+import re
+
 CHUNK_SIZE = 2000
 OVERLAP = 200
 
@@ -42,3 +44,86 @@ def compact_tables(text: str) -> str:
             cells = ["---"] * len(cells)
         out.append("| " + " | ".join(cells) + " |")
     return "\n".join(out)
+
+
+HEADING = re.compile(r"^#{1,6}\s+")
+Block = tuple[str, str]  # (kind, text) with kind in "heading" | "table" | "text"
+
+
+def split_blocks(text: str) -> list[Block]:
+    """Split Markdown into headings, tables (consecutive | lines) and paragraphs."""
+    blocks: list[Block] = []
+    kind, lines = None, []
+
+    def flush() -> None:
+        if lines:
+            blocks.append((kind, "\n".join(lines).strip()))
+            lines.clear()
+
+    for line in text.split("\n"):
+        if line.lstrip().startswith("|"):
+            new = "table"
+        elif HEADING.match(line):
+            new = "heading"
+        elif line.strip():
+            new = "text"
+        else:  # a blank line ends a paragraph or a table
+            flush()
+            kind = None
+            continue
+        if new != kind or new == "heading":
+            flush()
+            kind = new
+        lines.append(line)
+    flush()
+    return blocks
+
+
+def split_table(table: str, size: int) -> list[str]:
+    """Split a table that is longer than size into pieces, repeating its header in each."""
+    rows = table.split("\n")
+    has_sep = len(rows) > 1 and set(rows[1].replace("|", "").replace(" ", "")) <= {"-", ":"}
+    header = rows[:2] if has_sep else rows[:1]
+    pieces, current = [], list(header)
+    for row in rows[len(header) :]:
+        if len(current) > len(header) and len("\n".join([*current, row])) > size:
+            pieces.append("\n".join(current))
+            current = list(header)
+        current.append(row)
+    pieces.append("\n".join(current))
+    return pieces
+
+
+def structure_chunks(
+    text: str, size: int = CHUNK_SIZE, heading: str = ""
+) -> tuple[list[tuple[str, str]], str]:
+    """Pack whole blocks into chunks of at most size characters.
+
+    A heading starts a new chunk; a table is never cut mid-row (a long table is split with its
+    header repeated); a long paragraph falls back to chunk_text. Returns (heading, chunk) pairs
+    and the last heading, so the caller can carry it to the next page of the same filing.
+    """
+    chunks: list[tuple[str, str]] = []
+    current: list[str] = []
+    current_heading = heading
+
+    def flush() -> None:
+        if current:
+            chunks.append((current_heading, "\n\n".join(current)))
+            current.clear()
+
+    for kind, block in split_blocks(text):
+        if kind == "heading":
+            flush()
+            heading = current_heading = HEADING.sub("", block).strip()
+            current.append(block)
+            continue
+        pieces = [block]
+        if len(block) > size:
+            pieces = split_table(block, size) if kind == "table" else chunk_text(block, size)
+        for piece in pieces:
+            if current and len("\n\n".join([*current, piece])) > size:
+                flush()
+            current.append(piece)
+    flush()
+    return chunks, heading

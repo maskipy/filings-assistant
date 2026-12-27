@@ -1,6 +1,6 @@
 import pytest
 
-from filings_assistant.chunking import chunk_text, compact_tables
+from filings_assistant.chunking import chunk_text, compact_tables, structure_chunks
 
 
 def test_short_text_is_one_chunk():
@@ -40,3 +40,39 @@ def test_only_table_lines_change():
 
 def test_empty_cell_stays_empty():
     assert compact_tables("| a |    | b |") == "| a |  | b |"
+
+
+TABLE = "| Item | 2022 |\n| --- | --- |\n| Cash | 1,671 |\n| Inventories | 2,904 |"
+
+
+def test_small_table_stays_whole_with_its_heading():
+    chunks, last = structure_chunks(f"## Balance Sheet\n\n{TABLE}")
+    assert chunks == [("Balance Sheet", f"## Balance Sheet\n\n{TABLE}")]
+    assert last == "Balance Sheet"
+
+
+def test_heading_starts_a_new_chunk():
+    chunks, _ = structure_chunks("Intro text.\n\n## Risks\n\nRisk text.")
+    assert [h for h, _ in chunks] == ["", "Risks"]
+    assert chunks[1][1] == "## Risks\n\nRisk text."
+
+
+def test_long_table_repeats_its_header():
+    rows = "\n".join(f"| Row {i} | {i},000 |" for i in range(200))
+    table = f"| Item | 2022 |\n| --- | --- |\n{rows}"
+    chunks, _ = structure_chunks(table, size=500)
+    assert len(chunks) > 1
+    assert all(c.startswith("| Item | 2022 |\n| --- | --- |") for _, c in chunks)
+    assert all(len(c) <= 500 for _, c in chunks)
+
+
+def test_heading_is_carried_from_the_previous_page():
+    chunks, last = structure_chunks("Continued text.", heading="Liquidity")
+    assert chunks == [("Liquidity", "Continued text.")]
+    assert last == "Liquidity"
+
+
+def test_long_paragraph_falls_back_to_chunk_text():
+    text = " ".join(f"word{i}" for i in range(1000))
+    chunks, _ = structure_chunks(text, size=2000)
+    assert len(chunks) > 1 and all(len(c) <= 2000 for _, c in chunks)
