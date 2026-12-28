@@ -10,7 +10,9 @@ from filings_assistant.metrics import Page
 SEARCH = sql.SQL("""
 SELECT doc_name, page_num, 1 - (embedding <=> %(q)s) AS similarity, text
 FROM {table}
-WHERE embedding IS NOT NULL AND (%(doc)s::text IS NULL OR doc_name = %(doc)s)
+WHERE embedding IS NOT NULL
+  AND (%(doc)s::text IS NULL OR doc_name = %(doc)s)
+  AND (%(docs)s::text[] IS NULL OR doc_name = ANY(%(docs)s))
 ORDER BY embedding <=> %(q)s
 LIMIT %(n)s
 """)
@@ -24,10 +26,12 @@ def search_chunks(
     n: int = 20,
     doc_name: str | None = None,
     table: str = "chunks",
+    docs: list[str] | None = None,
 ) -> list[Hit]:
+    """Nearest chunks to the question; doc_name limits to one filing, docs to a list of them."""
     q = np.array(embed_query(question), dtype=np.float32)
     query = SEARCH.format(table=sql.Identifier(table))  # a table name can't be a %s parameter
-    return conn.execute(query, {"q": q, "doc": doc_name, "n": n}).fetchall()
+    return conn.execute(query, {"q": q, "doc": doc_name, "docs": docs, "n": n}).fetchall()
 
 
 def top_pages(hits: list[Hit], k: int = 5) -> list[Page]:

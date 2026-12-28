@@ -7,12 +7,13 @@ from pathlib import Path
 
 from filings_assistant import chunking, embed
 from filings_assistant.db import connect
+from filings_assistant.filters import filings_for
 from filings_assistant.metrics import recall_at_k, reciprocal_rank
 from filings_assistant.retrieve import search_chunks, top_pages
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--split", choices=["dev", "test"], default="dev")
-parser.add_argument("--setting", choices=["all", "within_doc"], default="all")
+parser.add_argument("--setting", choices=["all", "within_doc", "company"], default="all")
 parser.add_argument("--only-doc", help="only score questions about this filing")
 parser.add_argument("--k", type=int, default=5, help="pages kept")
 parser.add_argument("--n", type=int, default=20, help="chunks fetched before merging into pages")
@@ -27,14 +28,16 @@ with connect() as conn:
     questions = conn.execute(QUESTIONS, {"split": args.split, "doc": args.only_doc}).fetchall()
     if not questions:
         raise SystemExit("no questions match")
+    all_docs = [d for (d,) in conn.execute("SELECT DISTINCT doc_name FROM pages ORDER BY 1")]
     results = []
     for qid, doc, question, evidence in questions:
         gold = {(e["doc_name"], e["evidence_page_num"]) for e in evidence}
         scope = doc if args.setting == "within_doc" else None
-        ranked = top_pages(
-            search_chunks(conn, question, n=args.n, doc_name=scope, table=args.chunks_table),
-            k=args.k,
+        docs = filings_for(question, all_docs) if args.setting == "company" else None
+        hits = search_chunks(
+            conn, question, n=args.n, doc_name=scope, table=args.chunks_table, docs=docs
         )
+        ranked = top_pages(hits, k=args.k)
         results.append(
             {
                 "id": qid,
@@ -42,6 +45,7 @@ with connect() as conn:
                 "ranked": ranked,
                 "recall": recall_at_k(ranked, gold, args.k),
                 "rr": reciprocal_rank(ranked, gold),
+                "filter": docs,
             }
         )
 
