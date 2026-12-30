@@ -13,13 +13,15 @@ from pathlib import Path
 from filings_assistant import chunking, embed, generate
 from filings_assistant.answer import CONTEXT_CHUNKS, answer_question, answer_without_context
 from filings_assistant.db import connect
+from filings_assistant.filters import filings_for
 from filings_assistant.grading import grade
 from filings_assistant.retrieve import search_chunks, top_pages
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--split", choices=["dev", "test"], default="dev")
 parser.add_argument("--mode", choices=["rag", "no_retrieval"], default="rag")
-parser.add_argument("--setting", choices=["all", "within_doc"], default="all")
+parser.add_argument("--setting", choices=["all", "within_doc", "company"], default="all")
+parser.add_argument("--chunks-table", default="chunks", help="chunks table to search")
 parser.add_argument("--pause", type=float, default=0)
 args = parser.parse_args()
 
@@ -28,7 +30,10 @@ QUESTIONS = (
 )
 REFUSED = {"verdict": "refused", "reason": "answer model returned not found"}
 
-progress = Path("runs/scratch") / f"answers_{args.split}_{args.mode}_{args.setting}.jsonl"
+name = (
+    f"{args.split}_{args.mode}_{args.setting}_{args.chunks_table}"  # one progress file per config
+)
+progress = Path("runs/scratch") / f"answers_{name}.jsonl"
 progress.parent.mkdir(parents=True, exist_ok=True)
 done = {}
 if progress.exists():
@@ -38,6 +43,8 @@ if progress.exists():
 
 with connect() as conn:
     questions = conn.execute(QUESTIONS, (args.split,)).fetchall()
+    all_docs = [d for (d,) in conn.execute("SELECT DISTINCT doc_name FROM pages ORDER BY 1")]
+    exact = conn.execute("SHOW enable_indexscan").fetchone()[0] == "off"
     results = []
     for i, (qid, doc, question, reference, evidence) in enumerate(questions, start=1):
         if qid in done:
@@ -51,7 +58,10 @@ with connect() as conn:
         try:
             if args.mode == "rag":
                 scope = doc if args.setting == "within_doc" else None
-                hits = search_chunks(conn, question, n=20, doc_name=scope)
+                docs = filings_for(question, all_docs) if args.setting == "company" else None
+                hits = search_chunks(
+                    conn, question, n=20, doc_name=scope, table=args.chunks_table, docs=docs
+                )
                 out = answer_question(question, hits)
                 seen = top_pages(hits[:CONTEXT_CHUNKS], k=CONTEXT_CHUNKS)
                 row["gold_seen"] = bool(gold & set(seen))
@@ -62,7 +72,12 @@ with connect() as conn:
                 verdict = grade(question, reference, out["final"], out["answer"])
             else:  # rule, not judge: "not found" is a refusal by definition
                 verdict = REFUSED
-            row |= {"final": out["final"], "found": out["found"], **verdict}
+            row |= {
+                "final": out["final"],
+                "answer": out["answer"],
+                "found": out["found"],
+                **verdict,
+            }
             with progress.open("a") as f:  # saved right away: a crash later loses nothing
                 f.write(json.dumps(row) + "\n")
         except Exception as exc:  # one failure must not kill the run
@@ -93,6 +108,8 @@ config = {
     "split": args.split,
     "mode": args.mode,
     "setting": args.setting,
+    "chunks_table": args.chunks_table,
+    "exact_search": exact,
     "answer_provider": generate.ANSWER_PROVIDER,
     "answer_model": generate.ANSWER_MODEL,
     "judge_model": generate.JUDGE_MODEL,
@@ -113,9 +130,7 @@ else:
         "summary": summary,
         "results": results,
     }
-    out_path = (
-        Path("runs") / f"{now:%Y%m%d-%H%M%S}_answers_{args.split}_{args.mode}_{args.setting}.json"
-    )
+    out_path = Path("runs") / f"{now:%Y%m%d-%H%M%S}_answers_{name}.json"
     out_path.write_text(json.dumps(run, indent=2))
     progress.unlink()  # the run is complete: remove the progress file
     print(f"saved {out_path}")
