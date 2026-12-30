@@ -1,0 +1,832 @@
+{
+  "kind": "answers",
+  "date": "2026-12-30T08:44:07+00:00",
+  "config": {
+    "split": "dev",
+    "mode": "rag",
+    "setting": "company",
+    "chunks_table": "chunks_v2",
+    "exact_search": true,
+    "answer_provider": "cerebras",
+    "answer_model": "gpt-oss-120b",
+    "judge_model": "openai/gpt-oss-20b",
+    "context_chunks": 8,
+    "embed_model": "voyage-4",
+    "chunk_size": 2000,
+    "overlap": 200
+  },
+  "summary": {
+    "questions": 50,
+    "accuracy": 0.64,
+    "incorrect": 0.24,
+    "refused": 0.12,
+    "errors": 0,
+    "gold_seen": 0.88
+  },
+  "results": [
+    {
+      "id": "financebench_id_00005",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "CORNING_2022_10K",
+          33
+        ]
+      ],
+      "final": "Yes, $2,278\u202fmillion",
+      "answer": "Working capital (Dec\u202f31\u202f2022) = $2,278\u202fmillion, which is positive.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives a working\u2011capital figure of $2,278\u202fmillion, which contradicts the reference figure of $831\u202fmillion."
+    },
+    {
+      "id": "financebench_id_00206",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "answer": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00464",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BOEING_2018_10K",
+          6
+        ],
+        [
+          "BOEING_2022_10K",
+          7
+        ]
+      ],
+      "final": "Yes",
+      "answer": "Yes, Boeing\u2019s business is subject to cyclicality, as the airline industry \u2013 a key market for Boeing \u2013 is described as cyclical in the filings.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference conclusion that Boeing\u2019s business is subject to cyclicality due to its exposure to the airline industry."
+    },
+    {
+      "id": "financebench_id_00494",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BOEING_2022_10K",
+          8
+        ]
+      ],
+      "final": "787:\u202f5\u202fper month in 2023; 737:\u202f31\u202fper month (with gradual increases thereafter); 777X: production to resume in 2023",
+      "answer": "From the 2022 10\u2011K, Boeing said it expects to increase the 787 production rate to\u202f5\u202faircraft per month in 2023 and to keep the 737 production rate at\u202f31\u202faircraft per month in 2022, with further gradual increases in 2023 based on market demand and supply\u2011chain capacity. It also expects the paused 777X production to resume in 2023.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that Boeing forecasts increased production rates for the 787, 737, and 777X in FY2023, matching the reference."
+    },
+    {
+      "id": "financebench_id_00605",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "answer": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00651",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          3
+        ]
+      ],
+      "final": "Yes",
+      "answer": "Adjusted EPS growth is projected at 11.5% for FY2023 versus 3.6% growth in FY2022, indicating acceleration.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states an 11.5% growth for FY2023, contradicting the reference which indicates a slight deceleration to 3.5%."
+    },
+    {
+      "id": "financebench_id_00705",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "PEPSICO_2023_8K_dated-2023-05-30",
+          1
+        ]
+      ],
+      "final": "$400,000,000",
+      "answer": "PepsiCo increased the unsecured five\u2011year revolving credit agreement by $400,000,000 (from $3.8\u202fbillion to $4.2\u202fbillion).",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer states a $400,000,000 increase, matching the reference."
+    },
+    {
+      "id": "financebench_id_00711",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "JOHNSON_JOHNSON_2022_10K",
+          45
+        ],
+        [
+          "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+          10
+        ]
+      ],
+      "final": "\u2248\u202f2.5\u202ftimes",
+      "answer": "Inventory FY2022: $12,483\u202fmillion (passage\u202f1). Cost of products sold FY2022: $31,089\u202fmillion (passage\u202f2). Inventory turnover \u2248 $31,089\u202f/\u202f$12,483\u202f\u2248\u202f2.5\u202ftimes. The ratio is low, indicating the company holds inventory for several months; however, because J&J\u2019s product mix and long\u2011lived assets (e.g., pharmaceuticals, medical devices) can affect inventory timing, a conventional turnover metric may be of limited insight.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer states an inventory turnover of about 2.5 times, whereas the reference answer specifies 2.7 times, which is a difference greater than 1%."
+    },
+    {
+      "id": "financebench_id_00720",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "answer": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_00724",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "Pfizer_2023Q2_10Q",
+          44
+        ]
+      ],
+      "final": "International \u201361%",
+      "answer": "International region had the largest YoY revenue decline in Q2\u202f2023, with a \u201361% change.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer cites the International region, whereas the reference states the Developed Rest of the World region had the biggest drop."
+    },
+    {
+      "id": "financebench_id_00822",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          1
+        ]
+      ],
+      "final": "Yes",
+      "answer": "Richard A. Johnson received 16,105,005 votes against, which is substantially higher than the votes against for the other nominees (e.g., the next highest was Dona D. Young with 6,074,467).",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies Richard A. Johnson as the nominee with substantially more votes against and provides supporting vote counts."
+    },
+    {
+      "id": "financebench_id_00917",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMD_2022_10K",
+          42
+        ],
+        [
+          "AMD_2022_10K",
+          48
+        ],
+        [
+          "AMD_2022_10K",
+          47
+        ]
+      ],
+      "final": "The FY\u202f2022 operating\u2011margin decline was driven primarily by amortization of acquisition\u2011related intangibles from the Xilinx acquisition, which reduced gross margin and operating income. Operating margin remains a useful metric for AMD because it reflects how efficiently the company converts revenue into profit after accounting for both cost of sales and operating expenses.",
+      "answer": "The FY\u202f2022 operating\u2011margin decline was driven primarily by the amortization of acquisition\u2011related intangible assets from the Xilinx acquisition, which reduced gross margin and operating income. Operating margin remains a useful metric for AMD because it reflects how efficiently the company converts revenue into profit after accounting for both cost of sales and operating expenses, which are significant for a semiconductor business.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies amortization of Xilinx acquisition intangibles as the primary driver of the FY22 operating margin decline and affirms that operating margin remains a useful metric for AMD."
+    },
+    {
+      "id": "financebench_id_01079",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMCOR_2023_10K",
+          63
+        ]
+      ],
+      "final": "FY2023: March\u202f17\u202f2023 \u2013 medical device packaging site in Shanghai ($60\u202fM); May\u202f31\u202f2023 \u2013 NZ protein\u2011packaging machine maker ($45\u202fM). FY2022: August\u202f1\u202f2022 \u2013 Czech Republic flexible\u2011packaging plant ($59\u202fM). FY2021: not found",
+      "answer": "FY2023 acquisitions: March 17, 2023 \u2013 medical device packaging site in Shanghai, China (purchase consideration $60\u202fmillion); May 31, 2023 \u2013 New\u202fZealand manufacturer of automated protein packaging machines (purchase consideration $45\u202fmillion). FY2022 acquisition: August\u202f1,\u202f2022 \u2013 100% equity in Czech Republic flexible packaging plant (purchase consideration $59\u202fmillion). FY2021 acquisitions: not found in the provided passages.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer omits the Czech Republic flexibles acquisition and adds details (dates, amounts) not present in the reference."
+    },
+    {
+      "id": "financebench_id_01091",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BOEING_2022_10K",
+          112
+        ]
+      ],
+      "final": "Yes",
+      "answer": "Boeing disclosed that it continues to face multiple legal actions, including lawsuits stemming from the 737\u202fMAX accidents and an arbitration over the terminated Embraer joint\u2011venture agreements, and it cannot estimate any potential loss from these pending matters.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states that Boeing has multiple ongoing legal actions stemming from the 2018 Lion Air and 2019 Ethiopian Airlines crashes, matching the reference."
+    },
+    {
+      "id": "financebench_id_01148",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMCOR_2023_10K",
+          54
+        ],
+        [
+          "AMCOR_2023Q4_EARNINGS",
+          5
+        ]
+      ],
+      "final": "Packaging industry",
+      "answer": "Amcor primarily operates in the packaging industry, focusing on responsible packaging solutions for food, beverage, pharmaceutical, medical, home and personal\u2011care products.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies Amcor\u2019s primary industry as packaging."
+    },
+    {
+      "id": "financebench_id_01163",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "NIKE_2023_10K",
+          61
+        ],
+        [
+          "NIKE_2023_10K",
+          48
+        ]
+      ],
+      "final": "Operations",
+      "answer": "Operations provided the most cash flow ($5,841\u202fmillion) in FY\u202f2023, compared with investing ($564\u202fmillion) and financing (outflow of $7,447\u202fmillion).",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies operations as the activity with the highest cash flow for Nike in FY2023."
+    },
+    {
+      "id": "financebench_id_01198",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMD_2022_10K",
+          42
+        ]
+      ],
+      "final": "Revenue change in FY\u202f22 was driven by a 64% increase in Data\u202fCenter revenue, a 21% increase in Gaming revenue, and a significant rise in Embedded revenue from Xilinx, offsetting a 10% drop in Client revenue.",
+      "answer": "Revenue change in FY\u202f22 was driven by a 64% increase in Data\u202fCenter segment revenue, a 21% increase in Gaming segment revenue, and a significant increase in Embedded segment revenue from the inclusion of Xilinx\u2019s embedded product sales, which together more than offset a 10% decrease in Client segment revenue.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies EPYC server sales, semi\u2011custom product sales, and Xilinx embedded sales as the drivers of FY22 revenue change, matching the reference."
+    },
+    {
+      "id": "financebench_id_01226",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "3M_2022_10K",
+          26
+        ],
+        [
+          "3M_2022_10K",
+          20
+        ]
+      ],
+      "final": "The FY\u202f2022 operating\u2011margin decline was driven by higher raw\u2011material and logistics costs, increased SG&A, special\u2011item litigation charges and adverse foreign\u2011exchange impacts, which together lowered the margin by 1.7\u202fpercentage points.",
+      "answer": "The FY\u202f2022 operating\u2011margin decline was driven primarily by higher raw\u2011material and logistics costs, increased SG&A expenses, special\u2011item litigation costs (including PFAS\u2011related charges), and adverse foreign\u2011exchange impacts that together reduced operating income by about $271\u202fmillion, resulting in the margin falling 1.7\u202fpercentage points from 2020\u202fto 2022.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer adds causes (raw\u2011material, logistics, SG&A, FX) not mentioned in the reference and omits key one\u2011off charges (Russia exit, divestiture restructuring), so it does not match the reference."
+    },
+    {
+      "id": "financebench_id_01244",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "CVSHEALTH_2022_10K",
+          67
+        ]
+      ],
+      "final": "Yes",
+      "answer": "The 2022 quarterly cash dividend was $0.55 per share, indicating that CVS Health paid dividends each quarter, including Q2 of FY2022.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer confirms CVS paid a $0.55 dividend per share each quarter in FY2022, matching the reference."
+    },
+    {
+      "id": "financebench_id_01319",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "$0 million",
+      "answer": "The income statements do not list a separate line for restructuring costs for FY\u202f2022, so the amount is $0 million.",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_01351",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMERICANEXPRESS_2022_10K",
+          43
+        ]
+      ],
+      "final": "-3.0 percentage points",
+      "answer": "Effective tax rate 2022: 21.6%; 2021: 24.6%; change = 21.6% - 24.6% = -3.0 percentage points",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference numbers and conclusion."
+    },
+    {
+      "id": "financebench_id_01488",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          3
+        ]
+      ],
+      "final": "Consumer Health segment",
+      "answer": "The Consumer Health segment will be treated as a discontinued operation from August\u202f30,\u202f2023 onward.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies the Consumer Health segment as the discontinued operation."
+    },
+    {
+      "id": "financebench_id_01491",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          5
+        ],
+        [
+          "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+          3
+        ]
+      ],
+      "final": "$13.2\u202fbillion",
+      "answer": "The press release states Johnson & Johnson secured $13.2\u202fbillion in cash proceeds from the Kenvue debt offering and initial public offering.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference amount of $13.2\u202fbillion."
+    },
+    {
+      "id": "financebench_id_01865",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "3M_2022_10K",
+          31
+        ]
+      ],
+      "final": "Health Care",
+      "answer": "Health Care segment",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The reference states the consumer segment shrank, not Health Care."
+    },
+    {
+      "id": "financebench_id_01902",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BESTBUY_2024Q2_10Q",
+          12
+        ]
+      ],
+      "final": "Computing and Mobile Phones",
+      "answer": "Domestic Computing and Mobile Phones revenue $3,964\u202fmillion (highest among categories)",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer claims Computing and Mobile Phones had the highest revenue, but the reference states the entertainment segment (gaming) had the highest growth and performance."
+    },
+    {
+      "id": "financebench_id_01912",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "MGMRESORTS_2022Q4_EARNINGS",
+          3
+        ]
+      ],
+      "final": "MGM China \u2013 $674\u202fmillion",
+      "answer": "MGM China had the lowest net revenues at $674\u202fmillion in FY\u202f2022.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly identifies MGM China as the region with the worst topline performance and provides the matching revenue figure."
+    },
+    {
+      "id": "financebench_id_01935",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMCOR_2022_8K_dated-2022-07-01",
+          1
+        ]
+      ],
+      "final": "The filing announced the substitution of Amcor Flexibles North America, Inc. for Amcor Finance (USA), Inc. as the issuer of the company\u2019s 3.625% Guaranteed Senior Notes due 2026 and 4.500% Guaranteed Senior Notes due 2028, including related supplemental indentures.",
+      "answer": "The filing announced the substitution of Amcor Flexibles North America, Inc. for Amcor Finance (USA), Inc. as the issuer of the company\u2019s 3.625% Guaranteed Senior Notes due 2026 and 4.500% Guaranteed Senior Notes due 2028, including related supplemental indentures.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly states the substitution of Amcor Flexibles North America for Amcor Finance as issuer of the 2026 and 2028 Guaranteed Senior Notes and mentions the related supplemental indentures, matching the reference."
+    },
+    {
+      "id": "financebench_id_01936",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMCOR_2023_10K",
+          68
+        ]
+      ],
+      "final": "$150\u202fmillion total restructuring liability (comprising $126\u202fmillion employee, $3\u202fmillion fixed\u2011asset and $21\u202fmillion other costs) expected to be settled within the next twelve months.",
+      "answer": "The restructuring liability shown at the end of Q2 FY\u202f2023 represents amounts the Company owes for its restructuring activities \u2013 specifically employee\u2011related costs ($126\u202fmillion), fixed\u2011asset\u2011related costs ($3\u202fmillion) and other restructuring costs ($21\u202fmillion) \u2013 for a total liability of $150\u202fmillion. The Company expects the majority of these amounts to be paid within the next twelve months, reflecting obligations arising from its various restructuring plans.",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives a 84% employee share ($126M of $150M) instead of the 87% stated in the reference, and introduces a total liability figure not provided in the reference."
+    },
+    {
+      "id": "financebench_id_02024",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "VERIZON_2021_10K",
+          93
+        ]
+      ],
+      "final": "$1,959 million",
+      "answer": "2024 expected retiree payments: Pension $1,097\u202fmillion + Health Care & Life $862\u202fmillion = $1,959\u202fmillion",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer correctly sums the pension and health care benefits to $1,959 million, matching the reference."
+    },
+    {
+      "id": "financebench_id_02416",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "PFIZER_2021_10K",
+          62
+        ],
+        [
+          "PFIZER_2021_10K",
+          104
+        ],
+        [
+          "Pfizer_2023Q2_10Q",
+          12
+        ]
+      ],
+      "final": "King Pharmaceuticals; Pharmacia; Seagen",
+      "answer": "King Pharmaceuticals; Pharmacia; Seagen",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer lists King Pharmaceuticals, Pharmacia, and Seagen, which do not match the reference companies Trillium, Array, and Therachon."
+    },
+    {
+      "id": "financebench_id_02981",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "CORNING_2021_10K",
+          64
+        ]
+      ],
+      "final": "10.3%",
+      "answer": "Operating income margins: 2021\u202f=\u202f15.0%, 2020\u202f=\u202f4.5%, 2019\u202f=\u202f11.4%; 3\u2011year average\u202f=\u202f10.3%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference 10.3%."
+    },
+    {
+      "id": "financebench_id_03031",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "LOCKHEEDMARTIN_2021_10K",
+          67
+        ]
+      ],
+      "final": "$5,818 million",
+      "answer": "Total current assets (19,815) \u2013 Total current liabilities (13,997) = 5,818 million USD",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The calculated net working capital matches the reference value of $5,818 million."
+    },
+    {
+      "id": "financebench_id_03531",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "NIKE_2019_10K",
+          53
+        ]
+      ],
+      "final": "$16,525 million",
+      "answer": "Total current assets FY2019: $16,525 million",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference amount of $16,525 million."
+    },
+    {
+      "id": "financebench_id_03620",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "PEPSICO_2022_10K",
+          61
+        ],
+        [
+          "PEPSICO_2022_10K",
+          63
+        ]
+      ],
+      "final": "$9,068\u202fmillion",
+      "answer": "Operating profit (FY2022): $11,512\u202fmillion; Depreciation & amortization (FY2022): $2,763\u202fmillion; EBITDA = $14,275\u202fmillion; Capital spending (FY2022): $5,207\u202fmillion; EBITDA less capex = $9,068\u202fmillion",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference figure of $9,068\u202fmillion for FY2022 unadjusted EBITDA less capex."
+    },
+    {
+      "id": "financebench_id_04080",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "NIKE_2021_10K",
+          58
+        ],
+        [
+          "NIKE_2021_10K",
+          60
+        ]
+      ],
+      "final": "3.45",
+      "answer": "Inventory FY2021 = $6,854\u202fmillion; Inventory FY2020 = $7,367\u202fmillion; Average inventory = ($6,854\u202f+\u202f$7,367\u202f)/2\u202f=\u202f$7,110.5\u202fmillion; Cost of sales FY2021 = $24,576\u202fmillion; Inventory turnover = $24,576\u202f/\u202f$7,110.5\u202f\u2248\u202f3.45",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The calculated ratio 3.45 is within 1% of the reference value 3.46."
+    },
+    {
+      "id": "financebench_id_04171",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "MGMRESORTS_2018_10K",
+          56
+        ]
+      ],
+      "final": "$302.578 million",
+      "answer": "$302.578 million (using $302,578 thousand)",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer $302.578 million is within 1% of the reference $303.00 million."
+    },
+    {
+      "id": "financebench_id_04209",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "COSTCO_2021_10K",
+          37
+        ]
+      ],
+      "final": "$59,268 million",
+      "answer": "Total assets at end of FY2021: $59,268 million",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference amount of $59,268 million."
+    },
+    {
+      "id": "financebench_id_04417",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "BESTBUY_2019_10K",
+          51
+        ]
+      ],
+      "final": "$5,409 million",
+      "answer": "Merchandise inventories at February 2, 2019 were $5,409 million.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference amount of $5,409 million."
+    },
+    {
+      "id": "financebench_id_04672",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "3M_2018_10K",
+          57
+        ],
+        [
+          "3M_2018_10K",
+          126
+        ]
+      ],
+      "final": "$8.738\u202fbillion",
+      "answer": "Property, plant and equipment - net (FY2018) = $8,738 million = $8.738\u202fbillion",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer $8.738\u202fbillion is within 1% of the reference $8.70\u202fbillion."
+    },
+    {
+      "id": "financebench_id_04700",
+      "gold_seen": false,
+      "cited_pages": [],
+      "final": "not found",
+      "answer": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_04784",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "WALMART_2019_10K",
+          33
+        ],
+        [
+          "WALMART_2020_10K",
+          35
+        ]
+      ],
+      "final": "0.2%",
+      "answer": "Operating income margin FY2019 = 21,957 / 510,329 = 4.3%; FY2018 = 20,437 / 495,761 = 4.1%; change = 0.2 percentage points",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference value of 0.2%."
+    },
+    {
+      "id": "financebench_id_04854",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "GENERALMILLS_2020_10K",
+          51
+        ],
+        [
+          "GENERALMILLS_2020_10K",
+          36
+        ]
+      ],
+      "final": "$3,215.4\u202fmillion",
+      "answer": "Net cash provided by operating activities (FY2020) = $3,676.2\u202fmillion; Purchases of land, buildings and equipment (capex) = $460.8\u202fmillion; Free cash flow = $3,676.2\u202f\u2212\u202f$460.8\u202f=\u202f$3,215.4\u202fmillion",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference value within the allowed tolerance."
+    },
+    {
+      "id": "financebench_id_04980",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "PEPSICO_2021_10K",
+          62
+        ],
+        [
+          "PEPSICO_2021_10K",
+          63
+        ]
+      ],
+      "final": "$4.6\u202fbillion",
+      "answer": "Capital spending (capital expenditures) for FY2021 is $4,625 million, which equals $4.6\u202fbillion.",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference amount of $4.60\u202fbillion."
+    },
+    {
+      "id": "financebench_id_05718",
+      "gold_seen": false,
+      "cited_pages": [
+        [
+          "AMERICANWATERWORKS_2020_10K",
+          67
+        ]
+      ],
+      "final": "0.389 billion",
+      "answer": "$389\u202fmillion (\u2248\u202f0.389\u202fbillion)",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The answer gives $0.389\u202fbillion, which differs from the reference $0.40\u202fbillion by more than 1%."
+    },
+    {
+      "id": "financebench_id_05915",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "CVSHEALTH_2018_10K",
+          375
+        ],
+        [
+          "CVSHEALTH_2018_10K",
+          303
+        ]
+      ],
+      "final": "17.98",
+      "answer": "FY2018 revenue $194,579 million / average PP&E $10,820.5 million = 17.98",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference value of 17.98."
+    },
+    {
+      "id": "financebench_id_06272",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "COCACOLA_2022_10K",
+          65
+        ],
+        [
+          "COCACOLA_2022_10K",
+          66
+        ]
+      ],
+      "final": "79.85%",
+      "answer": "Dividends paid: $7,616\u202fmillion; Net income attributable to shareholders: $9,542\u202fmillion; Dividend payout ratio = 7,616\u202f/\u202f9,542\u202f=\u202f0.7985 \u2192 79.85%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The calculated ratio 0.7985 (79.85%) matches the reference value 0.8 within the 1% tolerance."
+    },
+    {
+      "id": "financebench_id_06655",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "AMAZON_2017_10K",
+          39
+        ],
+        [
+          "AMAZON_2017_10K",
+          37
+        ]
+      ],
+      "final": "93.92 days",
+      "answer": "Average accounts payable = (34,616 + 25,309) / 2 = 29,962.5 million; COGS = 111,934 million; Inventory change = 16,047 \u2013 11,461 = 4,586 million; DPO = 365\u202f\u00d7\u202f29,962.5\u202f/\u202f(111,934\u202f+\u202f4,586) = 93.92 days",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The calculated DPO of 93.92 days is within 1% of the reference value of 93.86 days."
+    },
+    {
+      "id": "financebench_id_07966",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          72
+        ],
+        [
+          "ACTIVISIONBLIZZARD_2019_10K",
+          69
+        ]
+      ],
+      "final": "1.9%",
+      "answer": "Capex percentages: 2017\u202f=\u202f2.2\u202f%, 2018\u202f=\u202f1.7\u202f%, 2019\u202f=\u202f1.8\u202f%. 3\u2011year average\u202f=\u202f1.9\u202f%",
+      "found": true,
+      "verdict": "correct",
+      "reason": "The answer matches the reference 1.9%."
+    },
+    {
+      "id": "financebench_id_10130",
+      "gold_seen": true,
+      "cited_pages": [],
+      "final": "not found",
+      "answer": "not found",
+      "found": false,
+      "verdict": "refused",
+      "reason": "answer model returned not found"
+    },
+    {
+      "id": "financebench_id_10136",
+      "gold_seen": true,
+      "cited_pages": [
+        [
+          "GENERALMILLS_2022_10K",
+          68
+        ],
+        [
+          "GENERALMILLS_2022_10K",
+          44
+        ]
+      ],
+      "final": "0.96",
+      "answer": "Retention ratio = (Net income $2,707.3\u202fM\u202f\u2013\u202fDividends $105.1\u202fM)\u202f/\u202fNet income $2,707.3\u202fM = 2,602.2\u202f/\u202f2,707.3 = 0.9613 \u2192 0.96",
+      "found": true,
+      "verdict": "incorrect",
+      "reason": "The computed retention ratio (0.96) does not match the reference value of 0.54."
+    }
+  ]
+}
