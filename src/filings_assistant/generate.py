@@ -19,18 +19,26 @@ if ANSWER_PROVIDER == "cerebras":
     )
 
 
-def complete_json(system: str, user: str, schema: dict, model: str = ANSWER_MODEL) -> str:
-    """One chat completion whose reply must follow the JSON schema. Returns the raw JSON text."""
+def complete_json(
+    system: str, user: str, schema: dict, model: str = ANSWER_MODEL, strict: bool = True
+) -> str:
+    """One chat completion whose reply must follow the JSON schema when strict is True.
+    Returns the raw JSON text."""
     client = _answer_client if model == ANSWER_MODEL else _groq
     extra = {"reasoning_effort": "low"} if "gpt-oss" in model else {}
+    if strict:
+        rf = {
+            "type": "json_schema",
+            "json_schema": {"name": "reply", "schema": schema, "strict": True},
+        }
+    else:
+        rf = {"type": "json_object"}
+
     r = client.chat.completions.create(
         model=model,
         temperature=0,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-        response_format={
-            "type": "json_schema",
-            "json_schema": {"name": "reply", "schema": schema, "strict": True},
-        },
+        response_format=rf,
         **extra,
     )
     return r.choices[0].message.content

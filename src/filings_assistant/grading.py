@@ -2,6 +2,7 @@
 
 from typing import Literal
 
+from groq import BadRequestError
 from pydantic import BaseModel, ConfigDict
 
 from filings_assistant.generate import JUDGE_MODEL, complete_json
@@ -29,5 +30,18 @@ def grade(question: str, reference: str, final: str, answer: str) -> dict:
         f"Question: {question}\n\nReference answer: {reference}\n\n"
         f"Final answer to grade: {final}\n\nFull answer to grade: {answer}"
     )
-    raw = complete_json(JUDGE_SYSTEM, user, Verdict.model_json_schema(), model=JUDGE_MODEL)
-    return Verdict.model_validate_json(raw).model_dump()
+    schema = Verdict.model_json_schema()
+    fallback = False
+    try:
+        raw = complete_json(JUDGE_SYSTEM, user, schema, model=JUDGE_MODEL)
+    except BadRequestError as exc:
+        if "json_validate_failed" not in str(exc):
+            raise
+        user += '\n\nReply only with a JSON object with the keys "verdict" and "reason".'
+        raw = complete_json(JUDGE_SYSTEM, user, schema, model=JUDGE_MODEL, strict=False)
+        fallback = True
+
+    result = Verdict.model_validate_json(raw).model_dump()
+    if fallback:
+        result["judge_fallback"] = True
+    return result
