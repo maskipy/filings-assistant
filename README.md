@@ -4,9 +4,7 @@ Answers questions about company filings (10-K, 10-Q, 8-K) from the documents the
 cites the pages it used, and says "not found" instead of guessing. Every change is measured
 on the public FinanceBench benchmark.
 
-**Status:** M1 — baseline RAG pipeline with retrieval and answer evaluation.
-Planned next: better PDF parsing (M2), hybrid search and reranking (M3),
-a SQL route for exact financial figures (M4).
+**Status:** M2 - better PDF parsing and a company filter. Next: answer quality, hybrid search and reranking (M3), a SQL route for exact figures (M4).
 
 ## Results (M1)
 
@@ -33,6 +31,25 @@ Retrieval alone (dev split, 50 questions, top 5 pages):
 |---|---|---|
 | Search inside the right filing | 0.82 | 0.67 |
 | Search across all filings | 0.72 | 0.59 |
+
+## Results (M2)
+
+Test split, 100 questions, search across all filings.
+
+| Setup | Recall@5 | MRR | Accuracy | Incorrect | Refused | Gold page in context |
+|---|---|---|---|---|---|---|
+| M1: pypdfium2 text, no filter | 0.625 | 0.468 | 0.55 / 0.58 (two runs) | 0.27 / 0.25 | 0.18 / 0.17 | 0.74 |
+| M2: Docling text + company filter | 0.66 | 0.492 | 0.60 | 0.29 | 0.11 | 0.79 |
+
+M2 reads the PDFs with Docling, which keeps tables readable, and limits the search to the
+company named in the question. Retrieval improved on test. The accuracy difference is within
+run-to-run noise: two identical M1 runs changed 13 of 100 verdicts. Structure-aware chunking
+was also tried and dropped, because it lowered recall on dev.
+
+To reproduce M2, after the quickstart steps:
+`ingest_pages_v2.py`, then `chunk_pages.py --source pages_v2 --target chunks_v2 --compact-tables`,
+then `embed_chunks.py --table chunks_v2`. Run the evals with
+`--setting company --chunks-table chunks_v2`.
 
 ## How it works
 
