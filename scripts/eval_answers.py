@@ -15,7 +15,7 @@ from filings_assistant.answer import CONTEXT_CHUNKS, answer_question, answer_wit
 from filings_assistant.db import connect
 from filings_assistant.filters import filings_for
 from filings_assistant.grading import grade
-from filings_assistant.retrieve import search_chunks, top_pages
+from filings_assistant.retrieve import rerank, search_chunks, top_pages
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--split", choices=["dev", "test"], default="dev")
@@ -23,6 +23,7 @@ parser.add_argument("--mode", choices=["rag", "no_retrieval"], default="rag")
 parser.add_argument("--setting", choices=["all", "within_doc", "company"], default="all")
 parser.add_argument("--chunks-table", default="chunks", help="chunks table to search")
 parser.add_argument("--pause", type=float, default=0)
+parser.add_argument("--rerank", action="store_true", help="rerank the hits before answering")
 args = parser.parse_args()
 
 QUESTIONS = (
@@ -33,6 +34,8 @@ REFUSED = {"verdict": "refused", "reason": "answer model returned not found"}
 name = (
     f"{args.split}_{args.mode}_{args.setting}_{args.chunks_table}"  # one progress file per config
 )
+if args.rerank:
+    name += "_rerank"
 progress = Path("runs/scratch") / f"answers_{name}.jsonl"
 progress.parent.mkdir(parents=True, exist_ok=True)
 done = {}
@@ -60,8 +63,15 @@ with connect() as conn:
                 scope = doc if args.setting == "within_doc" else None
                 docs = filings_for(question, all_docs) if args.setting == "company" else None
                 hits = search_chunks(
-                    conn, question, n=20, doc_name=scope, table=args.chunks_table, docs=docs
+                    conn,
+                    question,
+                    n=100 if args.rerank else 20,
+                    doc_name=scope,
+                    table=args.chunks_table,
+                    docs=docs,
                 )
+                if args.rerank:
+                    hits = rerank(question, hits)
                 out = answer_question(question, hits)
                 seen = top_pages(hits[:CONTEXT_CHUNKS], k=CONTEXT_CHUNKS)
                 row["gold_seen"] = bool(gold & set(seen))
@@ -118,6 +128,7 @@ config = {
     "embed_model": embed.MODEL,
     "chunk_size": chunking.CHUNK_SIZE,
     "overlap": chunking.OVERLAP,
+    "rerank_model": embed.RERANK_MODEL if args.rerank else None,
 }
 print(json.dumps(summary, indent=2))
 if counts["error"]:
