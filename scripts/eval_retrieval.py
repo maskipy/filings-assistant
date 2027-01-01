@@ -29,6 +29,7 @@ with connect() as conn:
     if not questions:
         raise SystemExit("no questions match")
     all_docs = [d for (d,) in conn.execute("SELECT DISTINCT doc_name FROM pages ORDER BY 1")]
+    exact = conn.execute("SHOW enable_indexscan").fetchone()[0] == "off"
     results = []
     for qid, doc, question, evidence in questions:
         gold = {(e["doc_name"], e["evidence_page_num"]) for e in evidence}
@@ -62,6 +63,7 @@ config = {
     "k": args.k,
     "n_chunks": args.n,
     "chunks_table": args.chunks_table,
+    "exact_search": exact,
     "embed_model": embed.MODEL,
     "dim": embed.DIM,
     "chunk_size": chunking.CHUNK_SIZE,
