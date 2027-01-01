@@ -4,7 +4,7 @@ import numpy as np
 import psycopg
 from psycopg import sql
 
-from filings_assistant.embed import embed_query
+from filings_assistant.embed import embed_query, rerank_order
 from filings_assistant.metrics import Page
 
 SEARCH = sql.SQL("""
@@ -43,3 +43,9 @@ def top_pages(hits: list[Hit], k: int = 5) -> list[Page]:
         if len(pages) == k:
             break
     return pages
+
+
+def rerank(question: str, hits: list[Hit]) -> list[Hit]:
+    """Same hits, reordered by the reranker."""
+    order = rerank_order(question, [text for *_, text in hits])
+    return [hits[i] for i in order]

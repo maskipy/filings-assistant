@@ -9,7 +9,7 @@ from filings_assistant import chunking, embed
 from filings_assistant.db import connect
 from filings_assistant.filters import filings_for
 from filings_assistant.metrics import recall_at_k, reciprocal_rank
-from filings_assistant.retrieve import search_chunks, top_pages
+from filings_assistant.retrieve import rerank, search_chunks, top_pages
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--split", choices=["dev", "test"], default="dev")
@@ -18,6 +18,7 @@ parser.add_argument("--only-doc", help="only score questions about this filing")
 parser.add_argument("--k", type=int, default=5, help="pages kept")
 parser.add_argument("--n", type=int, default=20, help="chunks fetched before merging into pages")
 parser.add_argument("--chunks-table", default="chunks", help="chunks table to search")
+parser.add_argument("--rerank", action="store_true", help="reorder the hits with the reranker")
 args = parser.parse_args()
 
 QUESTIONS = """SELECT id, doc_name, question, evidence FROM questions
@@ -38,6 +39,8 @@ with connect() as conn:
         hits = search_chunks(
             conn, question, n=args.n, doc_name=scope, table=args.chunks_table, docs=docs
         )
+        if args.rerank:
+            hits = rerank(question, hits)
         ranked = top_pages(hits, k=args.k)
         results.append(
             {
@@ -68,6 +71,7 @@ config = {
     "dim": embed.DIM,
     "chunk_size": chunking.CHUNK_SIZE,
     "overlap": chunking.OVERLAP,
+    "rerank_model": embed.RERANK_MODEL if args.rerank else None,
 }
 now = datetime.now(UTC)
 run = {
