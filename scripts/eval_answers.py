@@ -112,6 +112,7 @@ config = {
     "exact_search": exact,
     "answer_provider": generate.ANSWER_PROVIDER,
     "answer_model": generate.ANSWER_MODEL,
+    "answer_effort": generate.ANSWER_EFFORT,
     "judge_model": generate.JUDGE_MODEL,
     "context_chunks": CONTEXT_CHUNKS,
     "embed_model": embed.MODEL,

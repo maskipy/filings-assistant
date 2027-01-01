@@ -7,7 +7,9 @@ from filings_assistant.config import settings
 
 ANSWER_PROVIDER = settings.answer_provider
 ANSWER_MODEL = {"groq": "openai/gpt-oss-120b", "cerebras": "gpt-oss-120b"}[ANSWER_PROVIDER]
+ANSWER_EFFORT = "medium"
 JUDGE_MODEL = "openai/gpt-oss-20b"  # the judge always runs on Groq
+JUDGE_EFFORT = "low"
 
 _groq = Groq(api_key=settings.groq_api_key.get_secret_value(), max_retries=5)
 _answer_client = _groq
@@ -25,7 +27,8 @@ def complete_json(
     """One chat completion whose reply must follow the JSON schema when strict is True.
     Returns the raw JSON text."""
     client = _answer_client if model == ANSWER_MODEL else _groq
-    extra = {"reasoning_effort": "low"} if "gpt-oss" in model else {}
+    effort = ANSWER_EFFORT if model == ANSWER_MODEL else JUDGE_EFFORT
+    extra = {"reasoning_effort": effort} if "gpt-oss" in model else {}
     if strict:
         rf = {
             "type": "json_schema",
